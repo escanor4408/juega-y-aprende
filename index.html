@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Juega y Aprende | Haxor's Company</title>
+    <meta name="description" content="Desafía tu mente en 11 arenas, conquista medallas y trofeos oficiales, acumula Haxor Coins y canjéalas por servicios digitales de Haxor's Company.">
+    <meta name="theme-color" content="#08080a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Juega y Aprende">
+
+    <!-- Íconos de Navegador y Acceso Directo -->
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/mnfa001m/image/upload/v1796922791/1796920925243.png">
+    <link rel="shortcut icon" type="image/png" href="https://res.cloudinary.com/mnfa001m/image/upload/v1796922791/1796920925243.png">
+    <link rel="apple-touch-icon" href="https://res.cloudinary.com/mnfa001m/image/upload/v1796922791/1796920925243.png">
+
+    <!-- Vista Previa Oficial para WhatsApp, Facebook, Telegram y X (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Haxor's Company">
+    <meta property="og:title" content="Juega y Aprende | Haxor's Company">
+    <meta property="og:description" content="11 Arenas • 220 Desafíos • Conquista Trofeos Oficiales, gana Haxor Coins y canjéalas por premios reales.">
+    <meta property="og:image" content="https://res.cloudinary.com/mnfa001m/image/upload/v1796922791/1796920925243.png">
+    <meta property="og:image:secure_url" content="https://res.cloudinary.com/mnfa001m/image/upload/v1796922791/1796920925243.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Juega y Aprende - Haxor's Company">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Juega y Aprende | Haxor's Company">
+    <meta name="twitter:description" content="11 Arenas • 220 Desafíos • Conquista Trofeos Oficiales y canjea Haxor Coins por premios reales.">
+    <meta name="twitter:image" content="https://res.cloudinary.com/mnfa001m/image/upload/v1796922791/1796920925243.png">
+
+    <!-- Manifiesto PWA Dinámico con Ícono Oficial -->
+    <script>
+        (function() {
+            const iconUrl = "https://res.cloudinary.com/mnfa001m/image/upload/v1796922791/1796920925243.png";
+            const startUrl = window.location.href.split('#')[0];
+            const manifestObj = {
+                name: "Juega y Aprende | Haxor's Company",
+                short_name: "Juega y Aprende",
+                description: "Juego de trivia élite de Haxor's Company. Conquista trofeos y canjea Haxor Coins.",
+                start_url: startUrl,
+                scope: "./",
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#08080a",
+                theme_color: "#D4AF37",
+                icons: [
+                    {
+                        src: iconUrl,
+                        sizes: "192x192",
+                        type: "image/png",
+                        purpose: "any maskable"
+                    },
+                    {
+                        src: iconUrl,
+                        sizes: "512x512",
+                        type: "image/png",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+            const manifestLink = document.createElement("link");
+            manifestLink.rel = "manifest";
+            manifestLink.href = URL.createObjectURL(blob);
+            document.head.appendChild(manifestLink);
+        })();
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Lujo) y Plus Jakarta Sans (Lectura nítida) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Firebase SDKs (Auth + Firestore) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Cinzel"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#08080a',
+                        charcoal: '#121216',
+                        gold: {
+                            light: '#F9E29C',
+                            DEFAULT: '#D4AF37',
+                            dark: '#AA7C11',
+                            deep: '#6B4C06'
+                        }
+                    },
+                    animation: {
+                        'pulse-gold': 'pulseGold 2s infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+                        'shine': 'shine 3s infinite linear',
+                    },
+                    keyframes: {
+                        pulseGold: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)' },
+                            '50%': { boxShadow: '0 0 30px rgba(249, 226, 156, 0.7)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        trophyReveal: {
+                            '0%': { transform: 'scale(0.1) translateY(70px) rotate(-25deg)', opacity: '0', filter: 'brightness(3) drop-shadow(0 0 45px #FFF3C4)' },
+                            '45%': { transform: 'scale(1.28) translateY(-16px) rotate(6deg)', opacity: '1', filter: 'brightness(1.6) drop-shadow(0 0 60px #F9E29C)' },
+                            '70%': { transform: 'scale(0.94) translateY(4px) rotate(-3deg)', opacity: '1', filter: 'brightness(1.25)' },
+                            '85%': { transform: 'scale(1.06) translateY(-4px) rotate(1deg)', opacity: '1', filter: 'brightness(1.15)' },
+                            '100%': { transform: 'scale(1) translateY(0) rotate(0deg)', opacity: '1', filter: 'brightness(1.08) drop-shadow(0 0 32px rgba(249,226,156,0.9))' },
+                        },
+                        silverMedalReveal: {
+                            '0%': { transform: 'perspective(1000px) scale(0.05) rotateY(0deg) translateY(60px)', opacity: '0', filter: 'drop-shadow(0 0 0px #FFFFFF)' },
+                            '55%': { transform: 'perspective(1000px) scale(1.22) rotateY(360deg) translateY(-10px)', opacity: '1', filter: 'drop-shadow(0 0 28px #FFFFFF) drop-shadow(0 0 10px #FFFFFF)' },
+                            '78%': { transform: 'perspective(1000px) scale(0.95) rotateY(360deg) translateY(4px)', opacity: '1', filter: 'drop-shadow(0 0 22px #FFFFFF) drop-shadow(0 0 8px #FFFFFF)' },
+                            '100%': { transform: 'perspective(1000px) scale(1) rotateY(360deg) translateY(0px)', opacity: '1', filter: 'drop-shadow(0 0 24px #FFFFFF) drop-shadow(0 0 6px #FFFFFF)' },
+                        },
+                        silverFloat3D: {
+                            '0%, 100%': { transform: 'perspective(1000px) translateY(0px) rotateY(352deg)', filter: 'drop-shadow(0 0 22px #FFFFFF) drop-shadow(0 0 6px #FFFFFF)' },
+                            '50%': { transform: 'perspective(1000px) translateY(-12px) rotateY(368deg)', filter: 'drop-shadow(0 0 34px #FFFFFF) drop-shadow(0 0 10px #FFFFFF)' },
+                        },
+                        sunburstSpin: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        sunburstCounterSpin: {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        shockwaveRing: {
+                            '0%': { transform: 'scale(0.3)', opacity: '0.95' },
+                            '100%': { transform: 'scale(2.7)', opacity: '0' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' },
+                        },
+                        shine: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --gold-gradient: linear-gradient(135deg, #F9E29C 0%, #D4AF37 50%, #AA7C11 100%);
+            --glass-bg: rgba(18, 18, 22, 0.82);
+            --glass-border: rgba(212, 175, 55, 0.28);
+        }
+
+        body {
+            background-color: #08080a;
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(170, 124, 17, 0.09) 0%, transparent 45%);
+        }
+
+        /* Texto Dorado Metálico */
+        .text-gold-metallic {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+        }
+
+        /* Paneles Glassmorphism Luxury */
+        .luxury-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(249, 226, 156, 0.15);
+        }
+
+        .luxury-card {
+            background: linear-gradient(145deg, rgba(24, 24, 30, 0.92), rgba(12, 12, 16, 0.96));
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luxury-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(249, 226, 156, 0.12), transparent);
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+
+        .luxury-card:hover::before {
+            left: 150%;
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: #D4AF37;
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.22);
+        }
+
+        /* Botones de Opción Estilo Millonario */
+        .option-btn {
+            background: linear-gradient(180deg, rgba(26, 26, 34, 0.92) 0%, rgba(14, 14, 18, 0.96) 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #F9E29C;
+            background: linear-gradient(180deg, rgba(45, 38, 20, 0.9) 0%, rgba(22, 19, 12, 0.95) 100%);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
+            transform: translateX(4px);
+        }
+
+        /* Estados de Respuesta */
+        .option-selected {
+            background: linear-gradient(90deg, #AA7C11, #D4AF37, #AA7C11) !important;
+            border-color: #FFF3C4 !important;
+            color: #08080a !important;
+            font-weight: 800;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+            animation: suspensePulse 0.45s infinite alternate;
+        }
+
+        .option-selected .option-letter {
+            background: #08080a !important;
+            color: #F9E29C !important;
+        }
+
+        @keyframes suspensePulse {
+            from { transform: scale(1); filter: brightness(1); }
+            to { transform: scale(1.015); filter: brightness(1.18); }
+        }
+
+        .option-correct {
+            background: linear-gradient(90deg, #065f46, #10b981, #059669) !important;
+            border-color: #6ee7b7 !important;
+            color: #ffffff !important;
+            font-weight: 800;
+            box-shadow: 0 0 35px rgba(16, 185, 129, 0.75);
+        }
+
+        .option-correct .option-letter {
+            background: #ffffff !important;
+            color: #065f46 !important;
+        }
+
+        .option-wrong {
+            background: linear-gradient(90deg, #7f1d1d, #ef4444, #991b1b) !important;
+            border-color: #fca5a5 !important;
+            color: #ffffff !important;
+            font-weight: 800;
+            box-shadow: 0 0 35px rgba(239, 68, 68, 0.75);
+        }
+
+        .option-wrong .option-letter {
+            background: #ffffff !important;
+            color: #7f1d1d !important;
+        }
+
+        /* Botón Dorado Principal */
+        .btn-gold {
+            background: linear-gradient(135deg, #F9E29C 0%, #D4AF37 50%, #AA7C11 100%);
+            color: #08080a;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.55);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0);
+        }
+
+        /* Animación de revelación épica de Copa */
+        .animate-trophy-reveal {
+            animation: trophyReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards, float 3s ease-in-out 1.35s infinite;
+        }
+
+        /* Animación cinematográfica 360° de la Medalla de Plata con borde blanco brillante */
+        .animate-silver-reveal {
+            animation: silverMedalReveal 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards, silverFloat3D 3.2s ease-in-out 1.25s infinite;
+        }
+
+        .silver-white-glow {
+            filter: drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 14px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 32px rgba(255, 255, 255, 0.7));
+        }
+
+        /* Rayos solares giratorios y ondas de choque para ceremonias */
+        .epic-sunburst {
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(249, 226, 156, 0.24) 0deg 10deg,
+                transparent 10deg 24deg
+            );
+            animation: sunburstSpin 14s linear infinite;
+            mask-image: radial-gradient(circle, black 25%, transparent 72%);
+            -webkit-mask-image: radial-gradient(circle, black 25%, transparent 72%);
+        }
+
+        .epic-shockwave {
+            animation: shockwaveRing 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        /* Cronógrafo Circular de Vanguardia (20 segundos) */
+        .timer-hud-gold {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25), inset 0 0 14px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.45);
+        }
+
+        .timer-hud-amber {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.45), inset 0 0 16px rgba(245, 158, 11, 0.25);
+            border-color: rgba(251, 191, 36, 0.75);
+        }
+
+        .timer-hud-danger {
+            box-shadow: 0 0 40px rgba(239, 68, 68, 0.75), inset 0 0 20px rgba(239, 68, 68, 0.35);
+            border-color: rgba(248, 113, 113, 0.95);
+            animation: timerSeismicPulse 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite alternate;
+        }
+
+        @keyframes timerSeismicPulse {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.07) rotate(1deg); }
+        }
+
+        /* Silueta oscura recortada para trofeos bloqueados vs dorado brillante para trofeos ganados */
+        .trophy-locked {
+            filter: brightness(0) invert(0.15) drop-shadow(0 0 1.5px rgba(212, 175, 55, 0.55)) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.95));
+            opacity: 0.9;
+            transition: all 0.45s ease;
+        }
+
+        .trophy-unlocked {
+            filter: saturate(1.18) brightness(1.08) contrast(1.06) drop-shadow(0 0 24px rgba(249, 226, 156, 0.9)) drop-shadow(0 0 8px rgba(212, 175, 55, 0.95));
+            transition: all 0.45s ease;
+        }
+
+        /* Altura amplia garantizada para cada tarjeta en Ver Trofeos */
+        .trophy-slot-card {
+            min-height: 245px;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 640px) {
+            .trophy-slot-card {
+                min-height: 265px;
+            }
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08080a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6B4C06;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian relative">
+
+    <!-- Canvas de partículas ambientales doradas -->
+    <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    <!-- Canvas para confeti de celebración -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-[60]"></canvas>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div id="app-container" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col justify-between">
+
+        <!-- BARRA SUPERIOR DE MARCA (SOLO EN LOBBY) -->
+        <header id="main-header" class="luxury-panel rounded-2xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div onclick="goHome()" class="flex items-center gap-3 cursor-pointer group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-crown text-obsidian text-xl"></i>
+                </div>
+                <div>
+                    <span class="block text-[10px] sm:text-xs font-bold tracking-[0.25em] text-gold uppercase">HAXOR'S COMPANY</span>
+                    <h1 class="font-display text-lg sm:text-2xl font-black tracking-wide text-gold-metallic leading-none">JUEGA Y APRENDE</h1>
+                </div>
+            </div>
+
+            <!-- Controles y Vitrina Rápida -->
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                <!-- Estado Nube Firebase -->
+                <button id="cloud-status-btn" onclick="openCloudInfoModal()" class="flex items-center gap-1.5 bg-obsidian/90 border border-slate-700 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300 hover:border-gold transition cursor-pointer" title="Estado de sincronización con Firebase Firestore">
+                    <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="cloud-status-label" class="hidden sm:inline">Nube</span>
+                </button>
+
+                <!-- Saldo Monedas Haxor -->
+                <button onclick="openCoinsModal()" class="flex items-center gap-1.5 bg-obsidian/90 border border-gold/50 hover:border-gold px-3 py-1.5 rounded-xl transition cursor-pointer group" title="Ver tus Haxor Coins">
+                    <img src="https://res.cloudinary.com/mnfa001m/image/upload/v1796917288/1796913015791.png" alt="Haxor Coin" class="w-5 h-5 sm:w-6 sm:h-6 object-contain group-hover:scale-110 transition-transform drop-shadow-[0_0_6px_rgba(212,175,55,0.65)]">
+                    <span id="header-coins-count" class="text-xs sm:text-sm font-extrabold text-gold-light">0</span>
+                    <span class="hidden md:inline text-[10px] font-bold uppercase tracking-wider text-gold/75">Haxor Coins</span>
+                </button>
+
+                <!-- Botón Tienda de Canje -->
+                <button onclick="openStoreModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-obsidian/90 border border-gold/45 hover:border-gold hover:bg-gold/15 text-gold-light text-xs sm:text-sm font-bold flex items-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-store text-gold"></i>
+                    <span>Tienda</span>
+                </button>
+
+                <!-- Botón Premium Ver Trofeos -->
+                <button onclick="openTrophiesModal()" class="btn-gold px-3.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer animate-pulse-gold">
+                    <i class="fa-solid fa-trophy text-obsidian"></i>
+                    <span>Ver Trofeos</span>
+                    <span id="trophy-btn-badge" class="bg-obsidian/90 text-gold-light px-1.5 py-0.5 rounded-md text-[10px] font-extrabold">0/11</span>
+                </button>
+
+                <!-- Contador rápido de medallas de plata oficiales -->
+                <div class="flex items-center gap-1.5 bg-obsidian/80 border border-slate-400/35 px-2.5 sm:px-3 py-1.5 rounded-xl" title="Medallas de Plata Oficiales">
+                    <img id="header-silver-img" src="" alt="Medalla de Plata" class="w-5 h-5 sm:w-6 sm:h-6 object-contain drop-shadow-[0_0_6px_rgba(226,232,240,0.6)]">
+                    <span id="header-silver-count" class="text-xs sm:text-sm font-bold text-slate-200">0</span>
+                </div>
+
+                <!-- Botón Sonido -->
+                <button id="sound-toggle-btn" onclick="toggleSound()" class="w-10 h-10 rounded-xl bg-obsidian/80 border border-gold/30 hover:border-gold flex items-center justify-center text-gold transition cursor-pointer" title="Activar / Silenciar sonido">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- VISTA 1: LOBBY / CATÁLOGO DE 11 SECCIONES (INICIO DIRECTO SIN BANNER) -->
+        <main id="home-view" class="flex-1 flex flex-col gap-6">
+            <!-- Encabezado de Selección de Arena -->
+            <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+                <div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-gem text-gold text-base"></i>
+                        <span>Selecciona tu Arena de Desafío</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">20 preguntas progresivas • 20s por pregunta • Ronda 10: Medalla de Plata • Ronda 20: Copa Oficial 🏆</p>
+                </div>
+                <button onclick="openResetModal()" class="text-xs text-slate-400 hover:text-rose-400 transition flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-obsidian/70 border border-slate-800 hover:border-rose-500/40 cursor-pointer">
+                    <i class="fa-solid fa-rotate-left"></i> Reiniciar Progreso
+                </button>
+            </div>
+
+            <!-- Cuadrícula de las 11 Categorías -->
+            <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Generado dinámicamente con JS -->
+            </div>
+        </main>
+
+        <!-- VISTA 2: ARENA DE JUEGO (ENCUADRADA Y CENTRADA EN PANTALLA) -->
+        <section id="game-view" class="hidden min-h-[100dvh] w-full max-w-5xl mx-auto flex-col justify-center items-center py-2 sm:py-4 gap-3 sm:gap-4">
+            <!-- Barra de Estado de la Partida -->
+            <div class="luxury-panel w-full rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button onclick="confirmExitGame()" class="px-3 py-2 rounded-xl bg-obsidian border border-gold/30 hover:border-gold text-xs sm:text-sm font-semibold text-gold-light flex items-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left"></i> Salir
+                    </button>
+                    <div class="flex items-center gap-2.5">
+                        <span id="game-cat-icon" class="text-2xl">⚽</span>
+                        <div>
+                            <h3 id="game-cat-title" class="font-display text-base sm:text-lg font-bold text-white leading-tight">Deportes</h3>
+                            <span id="game-difficulty-badge" class="text-[11px] font-semibold text-gold uppercase tracking-wider">Nivel 1 • Iniciación</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicador de Ronda, Cronógrafo de 20s y Escalera -->
+                <div class="flex items-center gap-2.5 sm:gap-3 ml-auto sm:ml-0">
+                    <div id="milestone-status-pill" class="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-obsidian/90 border border-gold/30 text-xs">
+                        <!-- Actualizado por JS -->
+                    </div>
+
+                    <!-- CRONÓGRAFO CIRCULAR DE VANGUARDIA (20 SEGUNDOS) -->
+                    <div id="timer-hud" class="timer-hud-gold relative w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full bg-obsidian/95 border flex items-center justify-center shrink-0 transition-colors duration-300" title="Tiempo restante (20 segundos)">
+                        <!-- Anillo orbital exterior punteado -->
+                        <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 80 80">
+                            <defs>
+                                <linearGradient id="timerGradGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FCF6BA" />
+                                    <stop offset="50%" stop-color="#D4AF37" />
+                                    <stop offset="100%" stop-color="#AA7C11" />
+                                </linearGradient>
+                                <linearGradient id="timerGradAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FDE68A" />
+                                    <stop offset="50%" stop-color="#F59E0B" />
+                                    <stop offset="100%" stop-color="#D97706" />
+                                </linearGradient>
+                                <linearGradient id="timerGradDanger" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FECACA" />
+                                    <stop offset="50%" stop-color="#EF4444" />
+                                    <stop offset="100%" stop-color="#991B1B" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Pista base -->
+                            <circle cx="40" cy="40" r="33" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" />
+                            <!-- Anillo decorativo interno -->
+                            <circle cx="40" cy="40" r="27" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="1" stroke-dasharray="3 3" />
+                            <!-- Arco dinámico de progreso (C = 2 * PI * 33 ≈ 207.345) -->
+                            <circle id="timer-ring-progress" cx="40" cy="40" r="33" fill="none" stroke="url(#timerGradGold)" stroke-width="5.2" stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="0" />
+                        </svg>
+                        <div class="relative z-10 flex flex-col items-center justify-center leading-none">
+                            <span id="timer-seconds-text" class="font-display text-base sm:text-lg font-black text-gold-light tracking-tight">20.0</span>
+                            <span id="timer-unit-label" class="text-[8px] font-extrabold tracking-[0.2em] text-gold/80 uppercase mt-0.5">SEG</span>
+                        </div>
+                    </div>
+
+                    <!-- Contador de Pregunta -->
+                    <div class="px-3.5 sm:px-4 py-1.5 rounded-xl bg-gradient-to-r from-gold-deep/60 to-gold-dark/40 border border-gold/50 text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-gold-light block">Pregunta</span>
+                        <span class="font-display text-base sm:text-lg font-black text-white"><span id="current-q-num">1</span><span class="text-gold/70 text-sm">/20</span></span>
+                    </div>
+
+                    <!-- Botón Escalera Móvil -->
+                    <button onclick="toggleMobileLadder()" class="lg:hidden px-3 py-2 rounded-xl bg-obsidian border border-gold/40 text-gold text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-stairs"></i> Niveles
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cuerpo Principal: Pregunta + Escalera de Premios -->
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-center">
+                
+                <!-- Columna Izquierda: Pregunta y 4 Opciones -->
+                <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-3 sm:gap-4">
+                    <!-- Barra de Progreso Dorada de Rondas -->
+                    <div class="w-full h-2 bg-obsidian rounded-full overflow-hidden border border-gold/25 p-0.5">
+                        <div id="progress-bar-fill" class="h-full rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light transition-all duration-500" style="width: 5%;"></div>
+                    </div>
+
+                    <!-- Caja de la Pregunta -->
+                    <div id="question-box" class="luxury-panel rounded-3xl p-5 sm:p-8 border-2 border-gold/35 relative overflow-hidden min-h-[135px] sm:min-h-[165px] flex flex-col justify-center">
+                        <!-- Barra luminosa superior del temporizador dentro de la pregunta -->
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-white/5">
+                            <div id="question-timer-bar" class="h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light transition-colors duration-300" style="width: 100%;"></div>
+                        </div>
+
+                        <div class="absolute top-3.5 left-4 flex items-center gap-2 text-[11px] font-bold tracking-widest text-gold/80 uppercase">
+                            <i class="fa-solid fa-diamond text-[8px]"></i>
+                            <span id="question-tag">Pregunta #1</span>
+                        </div>
+                        <p id="question-text" class="text-lg sm:text-2xl font-bold text-white leading-relaxed mt-3">
+                            Cargando desafío...
+                        </p>
+                    </div>
+
+                    <!-- Cuadrícula de 4 Opciones -->
+                    <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3.5">
+                        <!-- Opciones A, B, C, D -->
+                    </div>
+
+                    <!-- Mensaje de Estado / Tensión -->
+                    <div id="feedback-banner" class="min-h-[28px] sm:min-h-[36px] flex items-center justify-center text-center">
+                        <p id="status-text" class="text-xs sm:text-sm font-semibold text-gold-light/80 tracking-wide">Elige tu respuesta definitiva...</p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Escalera de 20 Niveles (Desktop) -->
+                <aside class="hidden lg:flex lg:col-span-4 xl:col-span-3 luxury-panel rounded-3xl p-4 flex-col gap-1.5 max-h-[600px] overflow-y-auto">
+                    <div class="text-center pb-2 mb-1 border-b border-gold/20">
+                        <span class="font-display text-xs font-bold tracking-widest text-gold uppercase">Escalera de Gloria</span>
+                    </div>
+                    <div id="desktop-ladder" class="flex flex-col gap-1">
+                        <!-- Generado por JS del 20 al 1 -->
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- PIE DE PÁGINA (SOLO EN LOBBY) -->
+        <footer id="main-footer" class="mt-8 pt-4 border-t border-gold/15 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <p>© 2026 <span class="text-gold font-semibold">Haxor's Company</span> • Juega y Aprende Edición Élite</p>
+            <p>Precisión absoluta • 11 Arenas • 220 Desafíos</p>
+        </footer>
+    </div>
+
+    <!-- MODAL: BÓVEDA DE HAXOR COINS -->
+    <div id="coins-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-xl p-4">
+        <div class="luxury-panel max-w-md w-full rounded-3xl p-6 sm:p-8 text-center border-2 border-gold/60 shadow-[0_0_80px_rgba(212,175,55,0.35)] relative overflow-hidden">
+            <div class="epic-sunburst absolute -inset-16 pointer-events-none opacity-60"></div>
+            <button onclick="closeModal('coins-modal')" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-xl bg-obsidian border border-gold/30 hover:border-gold text-slate-300 hover:text-gold flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="relative z-10 flex flex-col items-center">
+                <span class="text-[10px] font-extrabold tracking-[0.25em] text-gold uppercase mb-2">HAXOR'S COMPANY • BÓVEDA</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-black text-gold-metallic mb-4">Tus Haxor Coins</h3>
+
+                <div class="relative w-44 h-44 sm:w-52 sm:h-52 my-2 flex items-center justify-center">
+                    <div class="absolute inset-4 rounded-full bg-gold/25 blur-2xl animate-pulse"></div>
+                    <img src="https://res.cloudinary.com/mnfa001m/image/upload/v1796917288/1796913015791.png" alt="Moneda Oficial Haxor Coin" class="relative z-10 w-40 h-40 sm:w-48 sm:h-48 object-contain animate-float drop-shadow-[0_0_28px_rgba(249,226,156,0.85)]">
+                </div>
+
+                <div class="w-full bg-obsidian/90 border border-gold/40 rounded-2xl p-4 mt-3 mb-5">
+                    <span class="text-[11px] uppercase tracking-widest text-slate-400 block mb-1">Saldo Disponible</span>
+                    <div class="flex items-center justify-center gap-2">
+                        <span id="coins-modal-balance" class="font-display text-3xl sm:text-4xl font-black text-gold-metallic">0</span>
+                        <span class="text-xs font-extrabold text-gold-light uppercase tracking-wider">Haxor Coins</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 w-full">
+                    <button type="button" onclick="closeModal('coins-modal'); openStoreModal();" class="btn-gold flex-1 py-3 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Ir a la Tienda</span>
+                    </button>
+                    <button type="button" onclick="closeModal('coins-modal')" class="py-3 px-4 rounded-xl bg-obsidian border border-gold/30 hover:border-gold text-slate-300 text-xs font-bold cursor-pointer">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: TIENDA DE CANJE HAXOR'S COMPANY -->
+    <div id="store-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-lg p-3 sm:p-6">
+        <div class="luxury-panel max-w-5xl w-full rounded-3xl p-4 sm:p-8 border-2 border-gold/50 shadow-[0_0_70px_rgba(212,175,55,0.28)] h-[88vh] max-h-[860px] flex flex-col overflow-hidden">
+            <!-- Cabecera Tienda -->
+            <div class="flex items-center justify-between pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-gold/25 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian text-lg sm:text-xl shadow-lg shrink-0">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-[0.22em] text-gold uppercase">HAXOR'S COMPANY • RECOMPENSAS REALES</p>
+                        <h2 class="font-display text-lg sm:text-2xl font-black text-gold-metallic">Tienda de Canje Oficial</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-obsidian/90 border border-gold/50 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
+                        <i class="fa-solid fa-coins text-gold"></i>
+                        <span id="store-modal-coins" class="font-display text-sm sm:text-base font-black text-gold-light">0</span>
+                        <span class="text-[10px] text-slate-400 uppercase font-bold hidden sm:inline">Coins</span>
+                    </div>
+                    <button onclick="closeModal('store-modal')" class="w-10 h-10 rounded-xl bg-obsidian border border-gold/30 hover:border-gold text-slate-200 hover:text-gold flex items-center justify-center transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pestañas Tienda / Mis Canjes -->
+            <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4 shrink-0 flex-wrap">
+                <div class="flex items-center gap-2">
+                    <button id="tab-store-catalog" onclick="switchStoreTab('catalog')" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-gold text-obsidian cursor-pointer transition">
+                        Servicios Disponibles
+                    </button>
+                    <button id="tab-store-history" onclick="switchStoreTab('history')" class="px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-obsidian border border-gold/30 text-gold-light hover:border-gold cursor-pointer transition flex items-center gap-1.5">
+                        <span>Mis Códigos</span>
+                        <span id="redeemed-count-badge" class="bg-gold/20 text-gold-light px-1.5 py-0.5 rounded text-[10px]">0</span>
+                    </button>
+                </div>
+                <p class="text-[11px] text-slate-400">
+                    Gana monedas por cada respuesta correcta, velocidad y trofeos conquistados.
+                </p>
+            </div>
+
+            <!-- Vista Catálogo de Servicios -->
+            <div id="store-catalog-view" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4 pr-1 pb-2 content-start">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <!-- Vista Historial de Canjes -->
+            <div id="store-history-view" class="hidden flex-1 min-h-0 overflow-y-auto flex-col gap-3 pr-1 pb-2">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: COMPROBANTE DE CANJE EXITOSO -->
+    <div id="redeem-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-xl p-4">
+        <div class="luxury-panel max-w-md w-full rounded-3xl p-6 sm:p-7 text-center border-2 border-gold shadow-[0_0_70px_rgba(212,175,55,0.45)]">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian text-3xl shadow-lg">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+            <span class="text-[11px] font-extrabold tracking-[0.22em] text-emerald-400 uppercase">¡CANJE CONFIRMADO!</span>
+            <h3 id="redeem-item-title" class="font-display text-xl sm:text-2xl font-black text-white mt-1 mb-2">Servicio Canjeado</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mb-4">
+                Presenta este código oficial en <strong class="text-gold-light">Haxor's Company</strong> para hacer válido tu premio:
+            </p>
+            <div class="bg-obsidian border-2 border-dashed border-gold/70 rounded-2xl p-4 mb-5">
+                <span class="text-[10px] uppercase tracking-widest text-slate-400 block mb-1">Código Único de Verificación</span>
+                <span id="redeem-code-display" class="font-display text-xl sm:text-2xl font-black text-gold-metallic tracking-widest select-all">HAXOR-0000</span>
+            </div>
+            <div class="flex flex-col gap-2.5">
+                <a id="redeem-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold w-full py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Reclamar por WhatsApp Ahora</span>
+                </a>
+                <button onclick="closeModal('redeem-success-modal')" class="w-full py-3 rounded-2xl bg-obsidian border border-gold/30 hover:border-gold text-slate-300 text-xs font-bold cursor-pointer">
+                    Cerrar y Guardar en Mis Códigos
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: COLECCIÓN OFICIAL DE TROFEOS ("VER TROFEOS") -->
+    <div id="trophies-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-lg p-3 sm:p-6">
+        <div class="luxury-panel max-w-5xl w-full rounded-3xl p-4 sm:p-8 border-2 border-gold/50 shadow-[0_0_70px_rgba(212,175,55,0.28)] h-[88vh] max-h-[860px] flex flex-col overflow-hidden">
+            <!-- Cabecera del Modal -->
+            <div class="flex items-center justify-between pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-gold/25 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-obsidian text-lg sm:text-xl shadow-lg shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-[0.22em] text-gold uppercase">HAXOR'S COMPANY • SALÓN DE LA FAMA</p>
+                        <h2 class="font-display text-lg sm:text-2xl font-black text-gold-metallic">Colección Oficial de Trofeos</h2>
+                    </div>
+                </div>
+                <button onclick="closeModal('trophies-modal')" class="w-10 h-10 rounded-xl bg-obsidian border border-gold/30 hover:border-gold text-slate-200 hover:text-gold flex items-center justify-center transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Resumen Superior dentro de la Sala -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-3 sm:mb-4 shrink-0">
+                <div class="bg-obsidian/85 border border-gold/30 rounded-2xl p-3 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-gold font-bold block">Copas Desbloqueadas</span>
+                        <span id="modal-unlocked-cups" class="font-display text-lg sm:text-2xl font-extrabold text-white">0 / 11</span>
+                    </div>
+                    <span class="text-2xl sm:text-3xl">🏆</span>
+                </div>
+                <div class="bg-obsidian/85 border border-slate-400/30 rounded-2xl p-3 flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-300 font-bold block">Medallas de Plata</span>
+                        <span id="modal-silver-medals" class="font-display text-lg sm:text-2xl font-extrabold text-white">0</span>
+                    </div>
+                    <img id="modal-silver-icon" src="" alt="Medalla de Plata" class="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-[0_0_8px_rgba(226,232,240,0.75)]">
+                </div>
+                <div class="col-span-2 sm:col-span-1 bg-obsidian/85 border border-gold/20 rounded-2xl p-2.5 sm:p-3 flex items-center justify-center text-center">
+                    <p class="text-[11px] sm:text-xs text-slate-300 leading-snug">
+                        Completa las <strong class="text-gold-light">20 preguntas seguidas</strong> de cada sección para iluminar su Copa oficial.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cuadrícula de las 11 Copas -->
+            <div id="trophies-gallery-grid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-4 pr-1 pb-2 content-start">
+                <!-- Renderizado dinámicamente mediante JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ESCENA DE MEDALLA DE PLATA (RONDA 10 • GIRO 360°, BORDE BLANCO BRILLANTE Y FELICITACIONES SOBRE FONDO LIMPIO) -->
+    <div id="silver-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 select-none">
+        <div class="relative z-10 max-w-md w-full flex flex-col items-center text-center px-4 py-6">
+            <!-- Contenedor de la Medalla con borde blanco luminoso y giro 360° al centro -->
+            <div class="relative w-56 h-56 sm:w-68 sm:h-68 flex items-center justify-center mb-5">
+                <div class="w-48 h-48 sm:w-60 sm:h-60 rounded-full border-2 border-white/90 bg-obsidian/70 shadow-[0_0_35px_rgba(255,255,255,0.85),inset_0_0_20px_rgba(255,255,255,0.35)] flex items-center justify-center p-4">
+                    <img id="silver-ceremony-img" src="" alt="Medalla de Plata" class="w-40 h-40 sm:w-52 sm:h-52 object-contain silver-white-glow animate-silver-reveal">
+                </div>
+            </div>
+
+            <!-- Letrero de Felicitaciones -->
+            <span class="inline-block px-4 py-1 rounded-full bg-white/10 border border-white/60 text-[11px] font-extrabold tracking-[0.25em] text-white uppercase shadow-[0_0_18px_rgba(255,255,255,0.45)] mb-2">
+                RONDA 10 COMPLETADA
+            </span>
+            <h3 class="font-display text-3xl sm:text-4xl font-black text-white tracking-wider drop-shadow-[0_0_20px_rgba(255,255,255,0.75)] mb-2">
+                ¡FELICITACIONES!
+            </h3>
+            <p class="text-sm sm:text-base text-slate-200 max-w-sm leading-relaxed mb-7">
+                Has conquistado la <strong class="text-white">Medalla de Plata</strong> tras responder 10 preguntas seguidas sin fallar.
+            </p>
+
+            <!-- Botón para continuar a la Ronda 11 -->
+            <button type="button" onclick="continueAfterSilver()" class="btn-gold px-8 py-3.5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-[0_0_25px_rgba(255,255,255,0.45)] cursor-pointer">
+                <span>Continuar a la Ronda 11</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL: COPA PERSONALIZADA DE LA SECCIÓN (RONDA 20 - CEREMONIA ÉPICA) -->
+    <div id="gold-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/92 backdrop-blur-xl p-4 overflow-y-auto">
+        <div class="luxury-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center border-2 border-gold shadow-[0_0_90px_rgba(212,175,55,0.55)] relative overflow-hidden my-auto">
+            <!-- Rayos solares giratorios de fondo -->
+            <div class="epic-sunburst absolute -inset-16 pointer-events-none"></div>
+
+            <!-- Escenario de la Copa con ondas expansivas -->
+            <div class="relative w-52 h-52 sm:w-60 sm:h-60 mx-auto mb-3 flex items-center justify-center">
+                <div class="epic-shockwave absolute w-36 h-36 rounded-full border-2 border-gold-light/70 pointer-events-none"></div>
+                <div class="epic-shockwave absolute w-36 h-36 rounded-full border border-gold/60 pointer-events-none" style="animation-delay: 0.75s;"></div>
+                <div class="absolute inset-4 rounded-full bg-gradient-to-t from-gold/35 via-gold-light/15 to-transparent blur-2xl animate-pulse"></div>
+                <div class="absolute bottom-3 w-36 h-5 rounded-full bg-gold/55 blur-md"></div>
+                <img id="gold-trophy-img" src="" alt="Copa Oficial Ganada" class="relative z-10 w-44 h-44 sm:w-52 sm:h-52 object-contain animate-trophy-reveal">
+            </div>
+
+            <span class="relative z-10 inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/50 text-[11px] font-extrabold tracking-[0.22em] text-gold-light uppercase">
+                ¡FELICITACIONES! • 20 DE 20 PERFECTAS
+            </span>
+            <h3 class="relative z-10 font-display text-2xl sm:text-4xl font-black text-gold-metallic mt-2 mb-2">
+                ¡COPA <span id="gold-cat-title-upper">DEPORTE</span> CONQUISTADA!
+            </h3>
+            <p class="relative z-10 text-sm text-slate-200 leading-relaxed mb-6">
+                ¡Extraordinario! Has respondido las <strong class="text-gold-light">20 preguntas seguidas</strong> de <span id="gold-cat-name" class="text-gold font-bold">Deporte</span> sin un solo fallo. Esta Copa oficial ha sido desbloqueada en tu galería de trofeos.
+            </p>
+            <div class="relative z-10 flex flex-col sm:flex-row gap-3">
+                <button onclick="viewTrophiesAfterWin()" class="btn-gold flex-1 py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Admirar en Ver Trofeos</span>
+                </button>
+                <button onclick="goHomeFromModal('gold-modal')" class="py-3.5 px-5 rounded-2xl bg-obsidian/90 border border-gold/40 hover:border-gold text-gold-light text-xs font-bold cursor-pointer">
+                    Volver a Secciones
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DERROTA / FIN DEL INTENTO (POR RESPUESTA INCORRECTA O TIEMPO AGOTADO) -->
+    <div id="gameover-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="luxury-panel max-w-md w-full rounded-3xl p-7 text-center border-2 border-rose-500/50 shadow-[0_0_50px_rgba(244,63,94,0.25)]">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-rose-400 text-4xl">
+                <i id="fail-modal-icon" class="fa-solid fa-xmark"></i>
+            </div>
+            <span id="fail-subtitle" class="text-xs font-bold tracking-[0.22em] text-rose-400 uppercase">FIN DEL DESAFÍO</span>
+            <h3 id="fail-title" class="font-display text-2xl font-black text-white mt-1 mb-2">Respuesta Incorrecta</h3>
+            <p class="text-sm text-slate-300 mb-3">
+                Caíste en la <strong class="text-white">Pregunta #<span id="fail-q-num">1</span></strong>.
+            </p>
+            <div class="bg-obsidian/90 border border-emerald-500/30 rounded-2xl p-3.5 mb-5 text-left">
+                <span class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold block mb-1">La respuesta correcta era:</span>
+                <p id="fail-correct-answer" class="text-sm font-bold text-white">Respuesta</p>
+            </div>
+            <div id="fail-silver-badge" class="hidden mb-5 py-2 px-3 rounded-xl bg-slate-500/15 border border-slate-400/30 text-xs text-slate-200 flex items-center justify-center gap-2">
+                <img id="fail-silver-img" src="" alt="Medalla de Plata" class="w-5 h-5 object-contain">
+                <span>Conservas la <strong>Medalla de Plata</strong> ganada en la Ronda 10.</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="retryCategory()" class="btn-gold flex-1 py-3.5 px-5 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Reintentar Sección</span>
+                </button>
+                <button onclick="goHomeFromModal('gameover-modal')" class="py-3.5 px-4 rounded-2xl bg-obsidian border border-gold/30 hover:border-gold text-gold-light text-xs font-bold cursor-pointer">
+                    Cambiar Sección
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ESCALERA DE NIVELES EN MÓVIL -->
+    <div id="mobile-ladder-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="luxury-panel max-w-sm w-full rounded-3xl p-5 border border-gold/40 max-h-[82vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 mb-2 border-b border-gold/20">
+                <span class="font-display text-sm font-bold text-gold uppercase">Escalera de 20 Niveles</span>
+                <button onclick="toggleMobileLadder()" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="mobile-ladder-list" class="overflow-y-auto flex flex-col gap-1 pr-1">
+                <!-- Generado dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CONFIRMACIÓN PERSONALIZADO -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="luxury-panel max-w-sm w-full rounded-3xl p-6 text-center border border-gold/40">
+            <h4 id="confirm-title" class="font-display text-xl font-bold text-white mb-2">¿Confirmar acción?</h4>
+            <p id="confirm-msg" class="text-sm text-slate-300 mb-6">Perderás el progreso actual de esta partida.</p>
+            <div class="flex gap-3">
+                <button id="confirm-yes-btn" class="btn-gold flex-1 py-3 rounded-xl text-sm cursor-pointer">Confirmar</button>
+                <button onclick="closeConfirmModal()" class="flex-1 py-3 rounded-xl bg-obsidian border border-slate-700 text-slate-300 text-sm font-semibold cursor-pointer">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ESTADO NUBE Y VERIFICADOR DE CÓDIGOS (ADMIN HAXOR'S COMPANY) -->
+    <div id="cloud-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-lg p-4">
+        <div class="luxury-panel max-w-lg w-full rounded-3xl p-6 sm:p-7 border-2 border-gold/50 shadow-[0_0_70px_rgba(212,175,55,0.28)]">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gold/25">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase">FIREBASE FIRESTORE</p>
+                        <h3 class="font-display text-lg font-black text-white">Nube y Verificador Oficial</h3>
+                    </div>
+                </div>
+                <button onclick="closeModal('cloud-modal')" class="w-9 h-9 rounded-xl bg-obsidian border border-gold/30 hover:border-gold text-slate-300 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="bg-obsidian/90 border border-gold/25 rounded-2xl p-3.5 mb-5 text-xs space-y-1.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">Estado de conexión:</span>
+                    <span id="cloud-modal-status" class="font-bold text-amber-300">Modo Local (Configura Firebase)</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-slate-400">ID de Jugador (UID):</span>
+                    <span id="cloud-modal-uid" class="font-mono text-[11px] text-gold-light select-all">local-device</span>
+                </div>
+            </div>
+
+            <!-- Validador de Códigos para Giovanny (Admin Protegido con Clave) -->
+            <div class="border-t border-gold/20 pt-4">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-[11px] font-extrabold tracking-widest text-gold uppercase">Panel Admin • Validar Código de Cliente</span>
+                    <span id="admin-lock-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35">
+                        <i class="fa-solid fa-lock mr-1"></i>Bloqueado
+                    </span>
+                </div>
+
+                <!-- Pantalla de Bloqueo por Clave -->
+                <div id="admin-pin-gate" class="mt-2">
+                    <p class="text-xs text-slate-400 mb-3">Ingresa la clave de administrador para desbloquear el validador de códigos.</p>
+                    <div class="flex gap-2">
+                        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Clave de administrador" onkeydown="if(event.key==='Enter') unlockAdminPanel()" class="flex-1 bg-obsidian border border-gold/40 focus:border-gold rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono text-white outline-none">
+                        <button type="button" onclick="unlockAdminPanel()" class="btn-gold px-4 py-2.5 rounded-xl text-xs uppercase cursor-pointer shrink-0">
+                            Desbloquear
+                        </button>
+                    </div>
+                    <p id="admin-pin-error" class="hidden text-xs text-rose-400 font-semibold mt-2">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i>Clave incorrecta. Acceso denegado.
+                    </p>
+                </div>
+
+                <!-- Contenido Desbloqueado del Panel Admin -->
+                <div id="admin-unlocked-content" class="hidden mt-2">
+                    <p class="text-xs text-slate-400 mb-3">Ingresa el código que te envió el cliente por WhatsApp para comprobar su autenticidad y marcarlo como <strong class="text-white">USADO</strong>.</p>
+                    <div class="flex gap-2 mb-3">
+                        <input id="admin-verify-input" type="text" placeholder="Ej: HAXOR-LOGO-4821" class="flex-1 bg-obsidian border border-gold/40 focus:border-gold rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono uppercase text-white outline-none">
+                        <button type="button" onclick="verifyAndConsumeCode()" class="btn-gold px-4 py-2.5 rounded-xl text-xs uppercase cursor-pointer shrink-0">
+                            Verificar
+                        </button>
+                    </div>
+                    <div id="admin-verify-result" class="hidden rounded-2xl p-3.5 text-xs border"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LÓGICA Y BASE DE DATOS COMPLETA (11 SECCIONES • 220 PREGUNTAS) -->
+    <script>
+        /**
+         * ENCUADRE Y CENTRADO AUTOMÁTICO DE LA ARENA DE PREGUNTAS
+         */
+        function resetArenaViewport() {
+            if (document.activeElement && typeof document.activeElement.blur === 'function') {
+                document.activeElement.blur();
+            }
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+        }
+
+        /**
+         * MECÁNICA DE PARTIDA
+         */
+        function startCategory(catKey) {
+            playSound('click');
+            currentCategoryKey = catKey;
+            currentQuestionIndex = 0;
+            isAnswering = false;
+
+            const cat = GAME_DATA[catKey];
+            document.getElementById('game-cat-icon').textContent = cat.icon;
+            document.getElementById('game-cat-title').textContent = cat.name;
+
+            // Ocultar cabecera y pie del lobby para encuadrar la arena centrada en pantalla
+            document.getElementById('main-header').classList.add('hidden');
+            document.getElementById('main-footer').classList.add('hidden');
+            document.getElementById('home-view').classList.add('hidden');
+
+            const appContainer = document.getElementById('app-container');
+            appContainer.classList.remove('py-4', 'sm:py-6', 'justify-between');
+            appContainer.classList.add('py-1', 'sm:py-2', 'justify-center');
+
+            const gameView = document.getElementById('game-view');
+            gameView.classList.remove('hidden');
+            gameView.classList.add('flex');
+
+            resetArenaViewport();
+            renderLadder();
+            loadQuestion();
+        }
+
+        function getDifficultyLabel(index) {
+            if (index < 5) return `Nivel ${index + 1} • Iniciación`;
+            if (index < 10) return `Nivel ${index + 1} • Desafío Plata`;
+            if (index < 15) return `Nivel ${index + 1} • Maestría`;
+            return `Nivel ${index + 1} • Élite Oro`;
+        }
+
+        function loadQuestion() {
+            resetArenaViewport();
+            isAnswering = false;
+            const cat = GAME_DATA[currentCategoryKey];
+            const qObj = cat.questions[currentQuestionIndex];
+            const qNum = currentQuestionIndex + 1;
+
+            document.getElementById('current-q-num').textContent = qNum;
+            document.getElementById('question-tag').textContent = `Pregunta #${qNum}`;
+            document.getElementById('game-difficulty-badge').textContent = getDifficultyLabel(currentQuestionIndex);
+            document.getElementById('progress-bar-fill').style.width = `${(qNum / 20) * 100}%`;
+
+            const milestonePill = document.getElementById('milestone-status-pill');
+            if (qNum <= 10) {
+                milestonePill.innerHTML = `Meta actual: <strong class="text-slate-200 inline-flex items-center gap-1">Medalla de Plata <img src="${SILVER_MEDAL_URL}" onerror="this.onerror=null;this.src='${SILVER_MEDAL_FALLBACK_SVG}'" class="w-4 h-4 object-contain"></strong> (Ronda 10)`;
+            } else {
+                milestonePill.innerHTML = `Meta final: <strong class="text-gold-light">Copa ${cat.name} 🏆</strong> (Ronda 20)`;
+            }
+
+            const qBox = document.getElementById('question-box');
+            qBox.classList.remove('animate-shake');
+            document.getElementById('question-text').textContent = qObj.q;
+
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `opt-btn-${idx}`;
+                btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl flex items-center gap-3.5 group cursor-pointer';
+                btn.onclick = () => selectAnswer(idx);
+
+                btn.innerHTML = `
+                    <span class="option-letter w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold/15 border border-gold/40 text-gold-light font-display font-extrabold flex items-center justify-center shrink-0 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base font-semibold text-slate-100 leading-snug">
+                        ${optText}
+                    </span>
+                `;
+                optionsGrid.appendChild(btn);
+            });
+
+            document.getElementById('status-text').textContent = 'Elige tu respuesta definitiva...';
+            document.getElementById('status-text').className = 'text-sm font-semibold text-gold-light/80 tracking-wide';
+            renderLadder();
+            // Iniciar el cronógrafo de 20 segundos y asegurar encuadre tras el pintado
+            startQuestionTimer();
+            requestAnimationFrame(resetArenaViewport);
+        }
+
+        let lastQuestionElapsedSec = 20;
+        function selectAnswer(selectedIndex) {
+            if (isAnswering) return;
+            isAnswering = true;
+            lastQuestionElapsedSec = (performance.now() - questionStartTime) / 1000;
+            stopQuestionTimer();
+
+            const cat = GAME_DATA[currentCategoryKey];
+            const qObj = cat.questions[currentQuestionIndex];
+            const correctIndex = qObj.answer;
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`opt-btn-${i}`).disabled = true;
+            }
+
+            const selectedBtn = document.getElementById(`opt-btn-${selectedIndex}`);
+            selectedBtn.classList.add('option-selected');
+            document.getElementById('status-text').textContent = 'Respuesta fijada...';
+            document.getElementById('status-text').className = 'text-sm font-bold text-amber-300 tracking-wider uppercase animate-pulse';
+            playSound('suspense');
+
+            setTimeout(() => {
+                selectedBtn.classList.remove('option-selected');
+
+                if (selectedIndex === correctIndex) {
+                    selectedBtn.classList.add('option-correct');
+                    document.getElementById('status-text').textContent = '¡CORRECTO! Excelente deducción.';
+                    document.getElementById('status-text').className = 'text-sm font-extrabold text-emerald-400 tracking-wider uppercase';
+                    playSound('correct');
+
+                    const completedRound = currentQuestionIndex + 1;
+                    const earnedCoins = calculateQuestionCoins(completedRound, lastQuestionElapsedSec);
+                    addCoins(earnedCoins);
+                    document.getElementById('status-text').textContent = `¡CORRECTO! +${earnedCoins} Haxor Coins ganadas.`;
+
+                    if (completedRound > playerProgress[currentCategoryKey].best) {
+                        playerProgress[currentCategoryKey].best = completedRound;
+                        saveProgress();
+                    }
+
+                    setTimeout(() => {
+                        if (completedRound === 10) {
+                            playerProgress[currentCategoryKey].silver += 1;
+                            addCoins(150);
+                            saveProgress();
+                            playSound('fanfare');
+                            launchConfetti('silver');
+
+                            // Reiniciar animación 3D de la Medalla de Plata oficial
+                            const silverImg = document.getElementById('silver-ceremony-img');
+                            silverImg.classList.remove('animate-silver-reveal');
+                            void silverImg.offsetWidth;
+                            silverImg.src = SILVER_MEDAL_URL;
+                            silverImg.classList.add('animate-silver-reveal');
+
+                            openModal('silver-modal');
+                        } else if (completedRound === 20) {
+                            playerProgress[currentCategoryKey].gold += 1;
+                            addCoins(500);
+                            saveProgress();
+                            playSound('fanfare');
+                            launchConfetti('gold');
+                            const trophyImg = document.getElementById('gold-trophy-img');
+                            trophyImg.classList.remove('animate-trophy-reveal');
+                            void trophyImg.offsetWidth;
+                            trophyImg.src = cat.trophyImg;
+                            trophyImg.classList.add('animate-trophy-reveal');
+                            document.getElementById('gold-cat-name').textContent = cat.name;
+                            document.getElementById('gold-cat-title-upper').textContent = cat.name;
+                            openModal('gold-modal');
+                        } else {
+                            currentQuestionIndex++;
+                            loadQuestion();
+                        }
+                    }, 950);
+
+                } else {
+                    selectedBtn.classList.add('option-wrong');
+                    document.getElementById(`opt-btn-${correctIndex}`).classList.add('option-correct');
+                    document.getElementById('question-box').classList.add('animate-shake');
+                    document.getElementById('status-text').textContent = 'Respuesta incorrecta. Fin de la partida.';
+                    document.getElementById('status-text').className = 'text-sm font-extrabold text-rose-400 tracking-wider uppercase';
+                    playSound('wrong');
+
+                    setTimeout(() => {
+                        showGameOver(qObj.options[correctIndex], false);
+                    }, 1350);
+                }
+            }, 1050);
+        }
+
+        function continueAfterSilver() {
+            const modal = document.getElementById('silver-modal');
+            if (modal.classList.contains('hidden')) return;
+            playSound('click');
+            closeModal('silver-modal');
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function showGameOver(correctText, isTimeout = false) {
+            const qNum = currentQuestionIndex + 1;
+            document.getElementById('fail-q-num').textContent = qNum;
+            document.getElementById('fail-correct-answer').textContent = correctText;
+
+            const failIcon = document.getElementById('fail-modal-icon');
+            const failSubtitle = document.getElementById('fail-subtitle');
+            const failTitle = document.getElementById('fail-title');
+
+            if (isTimeout) {
+                failIcon.className = 'fa-solid fa-hourglass-end';
+                failSubtitle.textContent = 'TIEMPO AGOTADO (20S)';
+                failTitle.textContent = '¡Tiempo Agotado!';
+            } else {
+                failIcon.className = 'fa-solid fa-xmark';
+                failSubtitle.textContent = 'FIN DEL DESAFÍO';
+                failTitle.textContent = 'Respuesta Incorrecta';
+            }
+
+            const silverBanner = document.getElementById('fail-silver-badge');
+            if (qNum > 10) {
+                silverBanner.classList.remove('hidden');
+            } else {
+                silverBanner.classList.add('hidden');
+            }
+
+            openModal('gameover-modal');
+        }
+
+        function retryCategory() {
+            playSound('click');
+            closeModal('gameover-modal');
+            startCategory(currentCategoryKey);
+        }
+
+        /**
+         * ESCALERA DE PREMIOS (20 NIVELES)
+         */
+        function renderLadder() {
+            const desktopContainer = document.getElementById('desktop-ladder');
+            const mobileContainer = document.getElementById('mobile-ladder-list');
+            desktopContainer.innerHTML = '';
+            mobileContainer.innerHTML = '';
+
+            for (let level = 20; level >= 1; level--) {
+                const idx = level - 1;
+                const isCurrent = idx === currentQuestionIndex;
+                const isPassed = idx < currentQuestionIndex;
+                const isSilver = level === 10;
+                const isGold = level === 20;
+
+                let rowClass = 'flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-semibold transition ';
+                if (isCurrent) {
+                    rowClass += 'bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-extrabold shadow-md scale-[1.02]';
+                } else if (isPassed) {
+                    rowClass += 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25';
+                } else if (isGold || isSilver) {
+                    rowClass += 'bg-gold/10 text-gold-light border border-gold/30';
+                } else {
+                    rowClass += 'text-slate-400 hover:bg-white/5';
+                }
+
+                let badge = `<span class="opacity-70">Ronda ${level}</span>`;
+                if (isGold) {
+                    badge = `<span class="font-bold ${isCurrent ? 'text-obsidian' : 'text-gold-light'}">🏆 COPA OFICIAL</span>`;
+                } else if (isSilver) {
+                    badge = `<span class="font-bold inline-flex items-center gap-1.5 ${isCurrent ? 'text-obsidian' : 'text-slate-200'}"><img src="${SILVER_MEDAL_URL}" onerror="this.onerror=null;this.src='${SILVER_MEDAL_FALLBACK_SVG}'" alt="Plata" class="w-4 h-4 object-contain"> MEDALLA PLATA</span>`;
+                }
+
+                const html = `
+                    <div class="${rowClass}">
+                        <span class="w-6 font-display font-bold">${level}</span>
+                        ${badge}
+                        <span>${isPassed ? '<i class="fa-solid fa-check text-emerald-400"></i>' : (isCurrent ? '<i class="fa-solid fa-play text-[10px]"></i>' : '')}</span>
+                    </div>
+                `;
+
+                desktopContainer.insertAdjacentHTML('beforeend', html);
+                mobileContainer.insertAdjacentHTML('beforeend', html);
+            }
+        }
+
+        function toggleMobileLadder() {
+            playSound('click');
+            const modal = document.getElementById('mobile-ladder-modal');
+            if (modal.classList.contains('hidden')) {
+                renderLadder();
+                openModal('mobile-ladder-modal');
+            } else {
+                closeModal('mobile-ladder-modal');
+            }
+        }
+
+        /**
+         * NAVEGACIÓN Y MODALES
+         */
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function goHomeFromModal(modalId) {
+            playSound('click');
+            stopQuestionTimer();
+            closeModal(modalId);
+            goHome();
+        }
+
+        function goHome() {
+            stopQuestionTimer();
+            const gameView = document.getElementById('game-view');
+            gameView.classList.add('hidden');
+            gameView.classList.remove('flex');
+
+            const appContainer = document.getElementById('app-container');
+            appContainer.classList.remove('py-1', 'sm:py-2', 'justify-center');
+            appContainer.classList.add('py-4', 'sm:py-6', 'justify-between');
+
+            document.getElementById('main-header').classList.remove('hidden');
+            document.getElementById('main-footer').classList.remove('hidden');
+            document.getElementById('home-view').classList.remove('hidden');
+            resetArenaViewport();
+            updateTrophyUI();
+        }
+
+        function confirmExitGame() {
+            playSound('click');
+            openConfirmModal(
+                '¿Abandonar la partida?',
+                'Si sales ahora perderás la racha de esta partida, aunque conservarás los trofeos ya ganados.',
+                () => goHome()
+            );
+        }
+
+        function openResetModal() {
+            playSound('click');
+            openConfirmModal(
+                '¿Reiniciar todo el progreso?',
+                'Se borrarán todas tus Medallas de Plata, Copas de Oro y récords de las 11 secciones.',
+                () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    playerProgress = loadProgress();
+                    updateTrophyUI();
+                    renderCategories();
+                }
+            );
+        }
+
+        function openConfirmModal(title, msg, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-msg').textContent = msg;
+            const yesBtn = document.getElementById('confirm-yes-btn');
+            yesBtn.onclick = () => {
+                playSound('click');
+                closeConfirmModal();
+                onConfirm();
+            };
+            openModal('confirm-modal');
+        }
+
+        function closeConfirmModal() {
+            closeModal('confirm-modal');
+        }
+
+        /**
+         * CONFIGURACIÓN DE MEDALLA DE PLATA OFICIAL Y BASE DE DATOS (11 SECCIONES • 220 PREGUNTAS)
+         */
+        const SILVER_MEDAL_URL = 'https://res.cloudinary.com/mnfa001m/image/upload/v1796863732/1796863664679.png';
+        const SILVER_MEDAL_FALLBACK_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><defs><linearGradient id='s' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23f8fafc'/><stop offset='50%' stop-color='%23cbd5e1'/><stop offset='100%' stop-color='%2364748b'/></linearGradient></defs><polygon points='38,5 54,5 64,45 48,45' fill='%231e3a8a'/><polygon points='82,5 66,5 56,45 72,45' fill='%232563eb'/><circle cx='60' cy='76' r='36' fill='url(%23s)' stroke='%23ffffff' stroke-width='4'/><circle cx='60' cy='76' r='26' fill='none' stroke='%23475569' stroke-width='2'/><text x='60' y='84' text-anchor='middle' font-family='serif' font-weight='bold' font-size='26' fill='%231e293b'>10</text></svg>";
+
+        const GAME_DATA = {
+            deportes: {
+                name: 'Deporte',
+                icon: '⚽',
+                accent: 'from-emerald-500/20 to-teal-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853194/1796849597876.png',
+                questions: [
+                    { q: '¿Cuántos jugadores titulares tiene un equipo de fútbol en el campo?', options: ['9 jugadores', '10 jugadores', '11 jugadores', '12 jugadores'], answer: 2 },
+                    { q: '¿Cada cuántos años se celebran los Juegos Olímpicos de Verano?', options: ['Cada 2 años', 'Cada 3 años', 'Cada 4 años', 'Cada 5 años'], answer: 2 },
+                    { q: '¿En qué deporte se utiliza una raqueta y un volante o pluma?', options: ['Tenis', 'Squash', 'Bádminton', 'Pádel'], answer: 2 },
+                    { q: '¿Cuántos puntos vale un tiro libre encestado en baloncesto?', options: ['1 punto', '2 puntos', '3 puntos', '4 puntos'], answer: 0 },
+                    { q: '¿De qué país es originario el astro del fútbol Lionel Messi?', options: ['Brasil', 'España', 'Argentina', 'Uruguay'], answer: 2 },
+                    { q: '¿Cuál es la distancia oficial de un maratón olímpico?', options: ['21,097 km', '40,000 km', '42,195 km', '50,000 km'], answer: 2 },
+                    { q: '¿Qué selección nacional ha ganado más Copas Mundiales de la FIFA?', options: ['Alemania', 'Italia', 'Argentina', 'Brasil'], answer: 3 },
+                    { q: '¿Cuál es el único Grand Slam de tenis que se juega sobre tierra batida?', options: ['Wimbledon', 'Roland Garros', 'US Open', 'Abierto de Australia'], answer: 1 },
+                    { q: '¿Cuántos hoyos tiene un recorrido estándar de golf profesional?', options: ['9 hoyos', '12 hoyos', '18 hoyos', '24 hoyos'], answer: 2 },
+                    { q: '¿Qué color de maillot distingue al líder general del Tour de Francia?', options: ['Rojo', 'Verde', 'Amarillo', 'Blanco'], answer: 2 },
+                    { q: '¿En qué ciudad se celebraron los Juegos Olímpicos de 1992?', options: ['Seúl', 'Barcelona', 'Atlanta', 'Sídney'], answer: 1 },
+                    { q: '¿Qué atleta posee el récord mundial de los 100 metros planos (9.58 s)?', options: ['Tyson Gay', 'Yohan Blake', 'Usain Bolt', 'Carl Lewis'], answer: 2 },
+                    { q: '¿Cuántos minutos dura un partido reglamentario de rugby union?', options: ['60 minutos', '70 minutos', '80 minutos', '90 minutos'], answer: 2 },
+                    { q: '¿Qué piloto de Fórmula 1 comparte el récord de 7 títulos mundiales con Lewis Hamilton?', options: ['Ayrton Senna', 'Michael Schumacher', 'Alain Prost', 'Sebastian Vettel'], answer: 1 },
+                    { q: '¿En qué país nació el arte marcial del Judo?', options: ['China', 'Corea del Sur', 'Japón', 'Tailandia'], answer: 2 },
+                    { q: '¿Cuál es el diámetro interior oficial de un aro de baloncesto?', options: ['38 cm', '45 cm', '52 cm', '60 cm'], answer: 1 },
+                    { q: '¿Qué nadador olímpico conquistó 28 medallas en su carrera?', options: ['Ian Thorpe', 'Ryan Lochte', 'Michael Phelps', 'Mark Spitz'], answer: 2 },
+                    { q: '¿Quién ganó el primer Mundial de Fútbol de la historia en 1930?', options: ['Argentina', 'Brasil', 'Uruguay', 'Italia'], answer: 2 },
+                    { q: '¿Cuál es el peso reglamentario de una bola de bolos profesional máxima?', options: ['12 libras', '14 libras', '16 libras', '18 libras'], answer: 2 },
+                    { q: '¿Qué tenista ganó el "Golden Slam" (4 Grand Slams + Oro Olímpico) en 1988?', options: ['Serena Williams', 'Steffi Graf', 'Martina Navratilova', 'Monica Seles'], answer: 1 }
+                ]
+            },
+            peliculas: {
+                name: 'Películas',
+                icon: '🎬',
+                accent: 'from-amber-500/20 to-red-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853194/1796849604532.png',
+                questions: [
+                    { q: '¿Quién dirigió la película "Titanic" (1997)?', options: ['Steven Spielberg', 'James Cameron', 'Christopher Nolan', 'Ridley Scott'], answer: 1 },
+                    { q: '¿Cómo se llama el planeta natal de los Na’vi en la saga "Avatar"?', options: ['Tatooine', 'Pandora', 'Arrakis', 'Krypton'], answer: 1 },
+                    { q: '¿Qué objeto debe destruirse en "El Señor de los Anillos"?', options: ['La Piedra Filosofal', 'El Anillo Único', 'El Teseracto', 'La Varita de Saúco'], answer: 1 },
+                    { q: '¿Qué actor interpreta a Iron Man en el Universo Cinematográfico de Marvel?', options: ['Chris Evans', 'Robert Downey Jr.', 'Mark Ruffalo', 'Chris Hemsworth'], answer: 1 },
+                    { q: '¿De qué color es la píldora que toma Neo para conocer la verdad en "The Matrix"?', options: ['Azul', 'Verde', 'Roja', 'Amarilla'], answer: 2 },
+                    { q: '¿Cuál es el nombre del parque temático de dinosaurios creado por John Hammond?', options: ['Dino World', 'Jurassic Park', 'Cretaceous Land', 'Mesozoic Park'], answer: 1 },
+                    { q: '¿Quién compuso la icónica banda sonora de "Star Wars" e "Indiana Jones"?', options: ['Hans Zimmer', 'John Williams', 'Ennio Morricone', 'Danny Elfman'], answer: 1 },
+                    { q: '¿Qué película ganó el Óscar a Mejor Película en 2020 siendo la primera de habla no inglesa?', options: ['Roma', 'Parásitos', 'Amour', 'La vida es bella'], answer: 1 },
+                    { q: '¿Cómo se llama el hotel aislado de la película "El Resplandor" (1980)?', options: ['Hotel Bates', 'Hotel Overlook', 'Hotel Continental', 'Hotel Cecil'], answer: 1 },
+                    { q: '¿Qué actor ganó el Óscar por interpretar al Joker en la película homónima de 2019?', options: ['Heath Ledger', 'Jared Leto', 'Joaquin Phoenix', 'Jack Nicholson'], answer: 2 },
+                    { q: '¿En qué año se estrenó la primera película de "Volver al Futuro"?', options: ['1982', '1985', '1988', '1990'], answer: 1 },
+                    { q: '¿Quién dirigió "Pulp Fiction" y "Kill Bill"?', options: ['Martin Scorsese', 'Quentin Tarantino', 'David Fincher', 'Guy Ritchie'], answer: 1 },
+                    { q: '¿Cuál es el nombre del replicante líder interpretado por Rutger Hauer en "Blade Runner"?', options: ['Rick Deckard', 'Roy Batty', 'Eldon Tyrell', 'Gaff'], answer: 1 },
+                    { q: '¿Qué película de Christopher Nolan trata sobre ladrones que entran en los sueños?', options: ['Memento', 'Interstellar', 'Inception (El Origen)', 'Tenet'], answer: 2 },
+                    { q: '¿Qué actriz protagonizó "Desayuno con diamantes" (1961)?', options: ['Marilyn Monroe', 'Audrey Hepburn', 'Grace Kelly', 'Elizabeth Taylor'], answer: 1 },
+                    { q: '¿Cuál es el verdadero nombre de Don Vito Corleone antes de llegar a América en "El Padrino II"?', options: ['Vito Andolini', 'Vito Santino', 'Vito Tattaglia', 'Vito Barzini'], answer: 0 },
+                    { q: '¿Qué película muda de 1927 es considerada la obra maestra del expresionismo alemán de Fritz Lang?', options: ['Nosferatu', 'Metrópolis', 'El gabinete del Dr. Caligari', 'M, el vampiro'], answer: 1 },
+                    { q: '¿Cuántos premios Óscar ganó "Ben-Hur" (1959), récord compartido con Titanic y El Retorno del Rey?', options: ['9', '10', '11', '12'], answer: 2 },
+                    { q: '¿Quién dirigió la película soviética "El acorazado Potemkin" (1925)?', options: ['Andrei Tarkovsky', 'Sergei Eisenstein', 'Dziga Vertov', 'Vsevolod Pudovkin'], answer: 1 },
+                    { q: '¿Qué palabra pronuncia Charles Foster Kane justo antes de morir en "Ciudadano Kane"?', options: ['Xanadu', 'Rosebud', 'Freedom', 'Mother'], answer: 1 }
+                ]
+            },
+            animados: {
+                name: 'Animados',
+                icon: '🎨',
+                accent: 'from-fuchsia-500/20 to-purple-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853192/1796849608486_2.png',
+                questions: [
+                    { q: '¿Cómo se llama el vaquero protagonista de "Toy Story"?', options: ['Buzz Lightyear', 'Woody', 'Jessie', 'Rex'], answer: 1 },
+                    { q: '¿En qué fondo marino vive Bob Esponja?', options: ['Fondo de Coral', 'Fondo de Bikini', 'Arrecife Azul', 'Ciudad Atlántida'], answer: 1 },
+                    { q: '¿Qué animal es Shrek?', options: ['Un trol', 'Un ogro', 'Un duende', 'Un gigante'], answer: 1 },
+                    { q: '¿Cómo se llama el león padre de Simba en "El Rey León"?', options: ['Scar', 'Mufasa', 'Rafiki', 'Zazú'], answer: 1 },
+                    { q: '¿Qué Pokémon eléctrico acompaña siempre a Ash Ketchum?', options: ['Charmander', 'Squirtle', 'Pikachu', 'Eevee'], answer: 2 },
+                    { q: '¿Cuál es el nombre de la princesa de "Frozen" con poderes de hielo?', options: ['Anna', 'Elsa', 'Rapunzel', 'Mérida'], answer: 1 },
+                    { q: '¿Qué alimento le da fuerza sobrehumana a Popeye el Marino?', options: ['Brócoli', 'Espinacas', 'Zanahorias', 'Manzanas'], answer: 1 },
+                    { q: '¿Cómo se llama el perro gran danés que resuelve misterios con Shaggy?', options: ['Pluto', 'Goofy', 'Scooby-Doo', 'Snoopy'], answer: 2 },
+                    { q: '¿Qué estudio japonés produjo "El viaje de Chihiro" y "Mi vecino Totoro"?', options: ['Toei Animation', 'Studio Ghibli', 'Madhouse', 'Kyoto Animation'], answer: 1 },
+                    { q: '¿Qué nombre tiene el dragón de Hipo en "Cómo entrenar a tu dragón"?', options: ['Furia Luminosa', 'Chimuelo (Desdentao)', 'Tormenta', 'Garfios'], answer: 1 },
+                    { q: '¿Cuál fue el primer largometraje animado de la historia de Disney (1937)?', options: ['Pinocho', 'Fantasía', 'Blancanieves y los siete enanitos', 'Dumbo'], answer: 2 },
+                    { q: '¿Cómo se llama el maestro de las Tortugas Ninja?', options: ['Shredder', 'Splinter', 'Krang', 'Casey Jones'], answer: 1 },
+                    { q: '¿En qué ciudad vive la familia Simpson?', options: ['Shelbyville', 'Quahog', 'Springfield', 'South Park'], answer: 2 },
+                    { q: '¿Qué número lleva el Rayo McQueen en la película "Cars"?', options: ['43', '86', '95', '99'], answer: 2 },
+                    { q: '¿Cómo se llama el robot compactador de basura protagonista de Pixar (2008)?', options: ['EVA', 'WALL-E', 'R2-D2', 'Baymax'], answer: 1 },
+                    { q: '¿Quién creó la serie animada "Avatar: La leyenda de Aang"?', options: ['Genndy Tartakovsky', 'Michael Dante DiMartino y Bryan Konietzko', 'pendleton Ward', 'Alex Hirsch'], answer: 1 },
+                    { q: '¿Cuál fue el primer largometraje animado completamente por computadora en 1995?', options: ['Antz', 'Toy Story', 'Bichos', 'Monsters, Inc.'], answer: 1 },
+                    { q: '¿Cómo se llama el director fundador de Studio Ghibli que dirigió "La princesa Mononoke"?', options: ['Isao Takahata', 'Hayao Miyazaki', 'Makoto Shinkai', 'Satoshi Kon'], answer: 1 },
+                    { q: '¿Qué película animada ganó el primer Óscar en la categoría Mejor Película Animada en 2002?', options: ['Monsters, Inc.', 'Shrek', 'Jimmy Neutrón', 'La era de hielo'], answer: 1 },
+                    { q: '¿En qué año debutó Mickey Mouse en el cortometraje sonoro "Steamboat Willie"?', options: ['1923', '1928', '1932', '1935'], answer: 1 }
+                ]
+            },
+            ingles: {
+                name: 'Inglés',
+                icon: '🇬🇧',
+                accent: 'from-blue-500/20 to-indigo-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853192/1796849584824.png',
+                questions: [
+                    { q: '¿Cómo se dice "Manzana" en inglés?', options: ['Orange', 'Apple', 'Banana', 'Grape'], answer: 1 },
+                    { q: '¿Cuál es el plural correcto de la palabra "Child"?', options: ['Childs', 'Childrens', 'Children', 'Childes'], answer: 2 },
+                    { q: 'Completa la frase: "She ___ a doctor."', options: ['am', 'are', 'is', 'be'], answer: 2 },
+                    { q: '¿Qué significa la palabra "Library" en español?', options: ['Librería (tienda)', 'Biblioteca', 'Laboratorio', 'Libertad'], answer: 1 },
+                    { q: '¿Cuál es el pasado simple del verbo irregular "Go"?', options: ['Goed', 'Gone', 'Went', 'Going'], answer: 2 },
+                    { q: '¿Cómo se escribe correctamente el número 15 en inglés?', options: ['Fiveteen', 'Fifteen', 'Fifty', 'Fivty'], answer: 1 },
+                    { q: '¿Qué preposición se usa para los días de la semana: "___ Monday"?', options: ['In', 'At', 'On', 'To'], answer: 2 },
+                    { q: '¿Cuál es el antónimo (opuesto) de "Expensive"?', options: ['Rich', 'Cheap', 'Heavy', 'Fast'], answer: 1 },
+                    { q: 'Selecciona la forma comparativa correcta de "Good":', options: ['Gooder', 'More good', 'Better', 'Best'], answer: 2 },
+                    { q: '¿Qué significa el "false friend" inglés "Actually"?', options: ['Actualmente', 'En realidad / De hecho', 'Activamente', 'Puntualmente'], answer: 1 },
+                    { q: 'Completa el condicional: "If I ___ rich, I would travel the world."', options: ['am', 'was', 'were', 'will be'], answer: 2 },
+                    { q: '¿Qué significa el phrasal verb "Give up"?', options: ['Regalar', 'Rendirse', 'Subir', 'Despertar'], answer: 1 },
+                    { q: '¿Cuál es el participio pasado del verbo "Write"?', options: ['Wrote', 'Writed', 'Written', 'Writing'], answer: 2 },
+                    { q: '¿Qué significa el modismo "Piece of cake"?', options: ['Algo muy caro', 'Algo muy fácil', 'Un problema grave', 'Una fiesta'], answer: 1 },
+                    { q: 'Elige la opción correcta: "I have lived here ___ 2018."', options: ['for', 'since', 'during', 'from'], answer: 1 },
+                    { q: '¿Qué significa el adjetivo avanzado "Ubiquitous"?', options: ['Muy raro', 'Omnipresente / En todas partes', 'Antiguo', 'Silencioso'], answer: 1 },
+                    { q: 'Completa con el tiempo verbal adecuado: "By next year, she ___ her degree."', options: ['will finish', 'will have finished', 'finishes', 'finished'], answer: 1 },
+                    { q: '¿Cuál es el significado de "Bite the bullet"?', options: ['Morder algo duro', 'Afrontar una situación difícil con valentía', 'Cometer un error fatal', 'Hablar demasiado rápido'], answer: 1 },
+                    { q: 'Identifica la palabra escrita correctamente:', options: ['Accomodation', 'Acommodation', 'Accommodation', 'Acomodation'], answer: 2 },
+                    { q: '¿Qué significa el sustantivo "Serendipity"?', options: ['Tristeza profunda', 'Hallazgo afortunado e inesperado', 'Enojo repentino', 'Sabiduría ancestral'], answer: 1 }
+                ]
+            },
+            series: {
+                name: 'Series',
+                icon: '📺',
+                accent: 'from-rose-500/20 to-pink-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853189/1796849655998.png',
+                questions: [
+                    { q: '¿Cómo se llama la cafetería donde se reúnen los protagonistas de "Friends"?', options: ['MacLaren’s', 'Central Perk', 'Monk’s Café', 'Luke’s Diner'], answer: 1 },
+                    { q: '¿Qué sustancia fabrica Walter White en "Breaking Bad"?', options: ['LSD', 'Metanfetamina azul', 'Heroína', 'Éxtasis'], answer: 1 },
+                    { q: '¿Cuál es el nombre de la dimensión paralela oscura en "Stranger Things"?', options: ['La Zona Fantasma', 'El Mundo del Revés (Upside Down)', 'El Vacío', 'La Sombra'], answer: 1 },
+                    { q: '¿Qué lema caracteriza a la Casa Stark en "Game of Thrones"?', options: ['Oye mi rugido', 'Fuego y sangre', 'Se acerca el invierno', 'Nosotros no sembramos'], answer: 2 },
+                    { q: '¿Qué nombres clave usan los atracadores en "La Casa de Papel"?', options: ['Colores', 'Nombres de ciudades', 'Planetas', 'Animales'], answer: 1 },
+                    { q: '¿Cuál es el número de jugador de Seong Gi-hun en "El Juego del Calamar"?', options: ['001', '067', '218', '456'], answer: 3 },
+                    { q: '¿Cómo se llama el excéntrico gerente regional de Dunder Mifflin en "The Office" (EE. UU.)?', options: ['Dwight Schrute', 'Michael Scott', 'Jim Halpert', 'Andy Bernard'], answer: 1 },
+                    { q: '¿En qué ciudad se desarrolla principalmente la serie "Dark"?', options: ['Berlín', 'Winden', 'Múnich', 'Hamburgo'], answer: 1 },
+                    { q: '¿Cuál es el nombre del abogado que protagoniza el spin-off de Breaking Bad?', options: ['Hank Schrader', 'Saul Goodman (Jimmy McGill)', 'Gus Fring', 'Mike Ehrmantraut'], answer: 1 },
+                    { q: '¿Qué instrumento musical azul roba Ted Mosby para Robin en "How I Met Your Mother"?', options: ['Un violín azul', 'Un corno francés azul', 'Una trompeta azul', 'Un saxofón azul'], answer: 1 },
+                    { q: '¿Cómo se llama el barco en el que viaja la tripulación de "The Mandalorian" en las primeras temporadas?', options: ['Halcón Milenario', 'Razor Crest', 'Slave I', 'Ghost'], answer: 1 },
+                    { q: '¿Qué familia dirige el imperio mediático Waystar Royco en "Succession"?', options: ['Familia Pierce', 'Familia Roy', 'Familia Murdoch', 'Familia Dutton'], answer: 1 },
+                    { q: '¿Cuál es el nombre del asesino forense protagonista de la serie "Dexter"?', options: ['Dexter Morgan', 'Hannibal Lecter', 'Joe Goldberg', 'Norman Bates'], answer: 0 },
+                    { q: '¿En qué año se estrenó la icónica serie de ciencia ficción "Lost" (Perdidos)?', options: ['2001', '2004', '2007', '2010'], answer: 1 },
+                    { q: '¿Qué famoso científico físico interpreta Jim Parsons en "The Big Bang Theory"?', options: ['Leonard Hofstadter', 'Sheldon Cooper', 'Howard Wolowitz', 'Raj Koothrappali'], answer: 1 },
+                    { q: '¿Cómo se llama el creador de "The Twilight Zone" (La Dimensión Desconocida)?', options: ['Alfred Hitchcock', 'Rod Serling', 'David Lynch', 'Steven Spielberg'], answer: 1 },
+                    { q: '¿En qué ciudad ficticia investiga el agente Dale Cooper en "Twin Peaks"?', options: ['Silent Hill', 'Twin Peaks', 'Castle Rock', 'Derry'], answer: 1 },
+                    { q: '¿Qué mafioso de Nueva Jersey protagoniza "Los Soprano"?', options: ['Paulie Gualtieri', 'Tony Soprano', 'Silvio Dante', 'Christopher Moltisanti'], answer: 1 },
+                    { q: '¿Cuántos episodios en total tiene la serie original "Breaking Bad"?', options: ['50 episodios', '62 episodios', '74 episodios', '80 episodios'], answer: 1 },
+                    { q: '¿Qué serie de HBO ostenta el récord histórico de más premios Emmy ganados para una serie dramática?', options: ['Los Soprano', 'Mad Men', 'Game of Thrones', 'The West Wing'], answer: 2 }
+                ]
+            },
+            tecnologia: {
+                name: 'Tecnología',
+                icon: '💻',
+                accent: 'from-cyan-500/20 to-sky-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853187/1796849641401.png',
+                questions: [
+                    { q: '¿Qué significan las siglas "CPU" en informática?', options: ['Central Processing Unit', 'Computer Personal Unit', 'Control Power Utility', 'Central Program User'], answer: 0 },
+                    { q: '¿Quién cofundó Apple junto a Steve Wozniak y Ronald Wayne?', options: ['Bill Gates', 'Steve Jobs', 'Elon Musk', 'Jeff Bezos'], answer: 1 },
+                    { q: '¿Cuántos bits conforman 1 Byte estándar?', options: ['4 bits', '8 bits', '16 bits', '32 bits'], answer: 1 },
+                    { q: '¿Qué lenguaje se utiliza principalmente para estructurar páginas web?', options: ['Python', 'HTML', 'C++', 'SQL'], answer: 1 },
+                    { q: '¿Qué significa la sigla "Wi-Fi" comercialmente?', options: ['Wireless Fidelity', 'Wide Fiber', 'Web Finder', 'Wireless File'], answer: 0 },
+                    { q: '¿Qué sistema operativo móvil es desarrollado por Google?', options: ['iOS', 'Android', 'Windows Phone', 'HarmonyOS'], answer: 1 },
+                    { q: '¿Quién creó el núcleo (kernel) del sistema operativo Linux en 1991?', options: ['Richard Stallman', 'Linus Torvalds', 'Ken Thompson', 'Dennis Ritchie'], answer: 1 },
+                    { q: '¿Qué protocolo garantiza una conexión web cifrada y segura?', options: ['HTTP', 'FTP', 'HTTPS', 'SMTP'], answer: 2 },
+                    { q: '¿Qué empresa desarrolló el lenguaje de programación TypeScript?', options: ['Google', 'Meta', 'Microsoft', 'Oracle'], answer: 2 },
+                    { q: '¿Qué significa "SSD" en almacenamiento de computadoras?', options: ['Super Speed Disk', 'Solid State Drive', 'System Storage Device', 'Serial Sync Data'], answer: 1 },
+                    { q: '¿Quién inventó la World Wide Web (WWW) en el CERN en 1989?', options: ['Vint Cerf', 'Tim Berners-Lee', 'Alan Turing', 'Marc Andreessen'], answer: 1 },
+                    { q: '¿Qué base numérica utiliza el sistema binario de las computadoras?', options: ['Base 2', 'Base 8', 'Base 10', 'Base 16'], answer: 0 },
+                    { q: '¿Cuál es el puerto estándar por defecto para tráfico web HTTPS?', options: ['21', '80', '443', '8080'], answer: 2 },
+                    { q: '¿Qué arquitectura de redes neuronales introdujo Google en 2017 ("Attention Is All You Need")?', options: ['CNN', 'RNN', 'Transformer', 'GAN'], answer: 2 },
+                    { q: '¿Quién es considerada la primera programadora de computadoras de la historia?', options: ['Grace Hopper', 'Ada Lovelace', 'Margaret Hamilton', 'Hedy Lamarr'], answer: 1 },
+                    { q: '¿Qué establece la famosa "Ley de Moore"?', options: ['La velocidad de internet se duplica cada año', 'El número de transistores en un chip se duplica aprox. cada 2 años', 'La memoria RAM cuesta la mitad cada 6 meses', 'Las baterías duran el doble cada década'], answer: 1 },
+                    { q: '¿Qué algoritmo de consenso utiliza Bitcoin para validar bloques?', options: ['Proof of Stake', 'Proof of Work (SHA-256)', 'Proof of Authority', 'Delegated Byzantine'], answer: 1 },
+                    { q: '¿En qué año se envió el primer mensaje a través de ARPANET?', options: ['1959', '1969', '1979', '1983'], answer: 1 },
+                    { q: '¿Cuál es la complejidad temporal promedio de búsqueda en una Tabla Hash bien distribuida?', options: ['O(n)', 'O(log n)', 'O(1)', 'O(n log n)'], answer: 2 },
+                    { q: '¿Qué fenómeno cuántico permite que un cúbit represente 0 y 1 simultáneamente?', options: ['Entrelazamiento', 'Superposición cuántica', 'Tunelamiento', 'Decoherencia'], answer: 1 }
+                ]
+            },
+            medicina: {
+                name: 'Medicina',
+                icon: '⚕️',
+                accent: 'from-teal-500/20 to-emerald-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853188/1796849629544.png',
+                questions: [
+                    { q: '¿Cuántos huesos tiene aproximadamente el cuerpo humano adulto?', options: ['186 huesos', '206 huesos', '226 huesos', '256 huesos'], answer: 1 },
+                    { q: '¿Cuál es el órgano más grande del cuerpo humano?', options: ['El hígado', 'El cerebro', 'La piel', 'Los pulmones'], answer: 2 },
+                    { q: '¿Qué células de la sangre transportan el oxígeno desde los pulmones?', options: ['Glóbulos blancos', 'Glóbulos rojos (eritrocitos)', 'Plaquetas', 'Linfocitos T'], answer: 1 },
+                    { q: '¿Qué vitamina se sintetiza principalmente gracias a la exposición solar?', options: ['Vitamina A', 'Vitamina C', 'Vitamina D', 'Vitamina K'], answer: 2 },
+                    { q: '¿Cuál es el hueso más largo y fuerte del cuerpo humano?', options: ['Húmero', 'Tibia', 'Fémur', 'Radio'], answer: 2 },
+                    { q: '¿Qué órgano produce la hormona insulina?', options: ['El hígado', 'El páncreas', 'El bazo', 'La tiroides'], answer: 1 },
+                    { q: '¿Cuál es el grupo sanguíneo considerado "donante universal" de glóbulos rojos?', options: ['AB+', 'A-', 'O-', 'B+'], answer: 2 },
+                    { q: '¿Quién descubrió la penicilina en 1928?', options: ['Louis Pasteur', 'Alexander Fleming', 'Robert Koch', 'Edward Jenner'], answer: 1 },
+                    { q: '¿Cuántas cavidades tiene el corazón humano?', options: ['2 cavidades', '3 cavidades', '4 cavidades', '5 cavidades'], answer: 2 },
+                    { q: '¿Qué parte del ojo regula la cantidad de luz que entra en él?', options: ['La córnea', 'El iris / pupila', 'La retina', 'El nervio óptico'], answer: 1 },
+                    { q: '¿Cómo se llama la inflamación del apéndice?', options: ['Peritonitis', 'Apendicitis', 'Gastritis', 'Colitis'], answer: 1 },
+                    { q: '¿Qué par craneal es el nervio óptico?', options: ['Par I', 'Par II', 'Par V', 'Par X'], answer: 1 },
+                    { q: '¿Cuál es el rango normal de frecuencia cardíaca en reposo de un adulto?', options: ['30–50 lpm', '60–100 lpm', '110–140 lpm', '140–170 lpm'], answer: 1 },
+                    { q: '¿Qué válvula cardíaca separa la aurícula izquierda del ventrículo izquierdo?', options: ['Válvula tricúspide', 'Válvula mitral (bicúspide)', 'Válvula pulmonar', 'Válvula aórtica'], answer: 1 },
+                    { q: '¿Qué neurotransmisor está principalmente asociado con la enfermedad de Parkinson por su déficit?', options: ['Serotonina', 'Dopamina', 'Acetilcolina', 'GABA'], answer: 1 },
+                    { q: '¿Cómo se denomina la capa más interna del útero que se renueva en cada ciclo?', options: ['Miometrio', 'Perimetrio', 'Endometrio', 'Epimetrio'], answer: 2 },
+                    { q: '¿Qué estructura cerebral coordina el equilibrio y los movimientos motores finos?', options: ['Hipotálamo', 'Cerebelo', 'Amígdala', 'Tálamo'], answer: 1 },
+                    { q: '¿Cuál es el pH arterial normal de la sangre humana?', options: ['6.85 – 6.95', '7.15 – 7.25', '7.35 – 7.45', '7.65 – 7.75'], answer: 2 },
+                    { q: '¿Qué enzima pancreática digiere principalmente las grasas (triglicéridos)?', options: ['Amilasa', 'Tripsina', 'Lipasa', 'Pepsina'], answer: 2 },
+                    { q: '¿Qué síndrome genético es causado por la trisomía del cromosoma 21?', options: ['Síndrome de Turner', 'Síndrome de Down', 'Síndrome de Klinefelter', 'Síndrome de Edwards'], answer: 1 }
+                ]
+            },
+            matematicas: {
+                name: 'Matemáticas',
+                icon: '📐',
+                accent: 'from-amber-400/20 to-yellow-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853187/1796849622505.png',
+                questions: [
+                    { q: '¿Cuánto es 9 × 8?', options: ['64', '72', '81', '63'], answer: 1 },
+                    { q: '¿Cuántos lados tiene un hexágono regular?', options: ['5 lados', '6 lados', '7 lados', '8 lados'], answer: 1 },
+                    { q: '¿Cuál es el resultado de 144 ÷ 12?', options: ['10', '11', '12', '14'], answer: 2 },
+                    { q: '¿Cuánto suman los ángulos interiores de cualquier triángulo plano?', options: ['90°', '180°', '270°', '360°'], answer: 1 },
+                    { q: '¿Cuál es el valor aproximado del número Pi (π)?', options: ['2.1416', '3.1416', '3.4116', '4.1316'], answer: 1 },
+                    { q: '¿Cuál es la raíz cuadrada de 169?', options: ['11', '12', '13', '14'], answer: 2 },
+                    { q: 'Resuelve la ecuación: 3x + 5 = 20. ¿Cuánto vale x?', options: ['3', '4', '5', '6'], answer: 2 },
+                    { q: '¿Cuál es el único número primo que es par?', options: ['0', '1', '2', '4'], answer: 2 },
+                    { q: '¿Cuánto es el 25% de 240?', options: ['40', '50', '60', '80'], answer: 2 },
+                    { q: '¿Cuál es el área de un círculo de radio r?', options: ['2πr', 'πr²', 'πd²', '4πr²'], answer: 1 },
+                    { q: '¿Cuánto es 5! (factorial de 5)?', options: ['25', '60', '120', '720'], answer: 2 },
+                    { q: 'En un triángulo rectángulo, si los catetos miden 3 y 4, ¿cuánto mide la hipotenusa?', options: ['5', '6', '7', '8'], answer: 0 },
+                    { q: '¿Cuánto vale log₁₀(1000)?', options: ['2', '3', '10', '100'], answer: 1 },
+                    { q: '¿Cuál es el siguiente número en la sucesión de Fibonacci: 1, 1, 2, 3, 5, 8, 13, ...?', options: ['18', '20', '21', '24'], answer: 2 },
+                    { q: '¿Cuánto es sen(90°)?', options: ['0', '0.5', '1', '-1'], answer: 2 },
+                    { q: '¿Cuál es la derivada de f(x) = x³ respecto a x?', options: ['x²', '2x²', '3x²', '3x³'], answer: 2 },
+                    { q: '¿Cuánto vale la unidad imaginaria i elevada al cuadrado (i²)?', options: ['1', '-1', '0', 'i'], answer: 1 },
+                    { q: '¿Cuál es la suma de todos los números enteros del 1 al 100?', options: ['4950', '5000', '5050', '5100'], answer: 2 },
+                    { q: '¿Qué valor tiene la famosa identidad de Euler: e^(iπ) + 1?', options: ['1', '-1', '0', 'π'], answer: 2 },
+                    { q: '¿Cuál es el determinante de la matriz identidad 3×3?', options: ['0', '1', '3', '9'], answer: 1 }
+                ]
+            },
+            videojuegos: {
+                name: 'Videojuegos',
+                icon: '🎮',
+                accent: 'from-violet-500/20 to-indigo-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853185/1796849613954.png',
+                questions: [
+                    { q: '¿Cómo se llama el hermano alto y de gorra verde de Mario?', options: ['Wario', 'Luigi', 'Toad', 'Yoshi'], answer: 1 },
+                    { q: '¿Cuál es el videojuego más vendido de todos los tiempos?', options: ['Tetris', 'Minecraft', 'Grand Theft Auto V', 'Super Mario Bros.'], answer: 1 },
+                    { q: '¿Cómo se llama el héroe protagonista de "The Legend of Zelda"?', options: ['Zelda', 'Ganon', 'Link', 'Navi'], answer: 2 },
+                    { q: '¿De qué color es el erizo mascota oficial de SEGA?', options: ['Rojo', 'Azul', 'Amarillo', 'Verde'], answer: 1 },
+                    { q: '¿En qué año se lanzó originalmente el juego "Pac-Man" en recreativas?', options: ['1975', '1980', '1985', '1990'], answer: 1 },
+                    { q: '¿Cómo se llama el protagonista espartano de la saga "God of War"?', options: ['Ares', 'Kratos', 'Zeus', 'Atreus'], answer: 1 },
+                    { q: '¿Qué empresa desarrolló el motor gráfico Unreal Engine?', options: ['Valve', 'Unity Technologies', 'Epic Games', 'Crytek'], answer: 2 },
+                    { q: '¿Cómo se llama el anillo gigante que da nombre a la saga de ciencia ficción de Xbox?', options: ['Ark', 'Halo', 'Citadel', 'Nexus'], answer: 1 },
+                    { q: '¿Cuál es el nombre de la ciudad ficticia donde transcurre "GTA: Vice City"?', options: ['Liberty City', 'Los Santos', 'Vice City', 'San Fierro'], answer: 2 },
+                    { q: '¿Quién es el creador japonés de "Metal Gear" y "Death Stranding"?', options: ['Shigeru Miyamoto', 'Hideo Kojima', 'Hidetaka Miyazaki', 'Shinji Mikami'], answer: 1 },
+                    { q: '¿Qué juego de FromSoftware ganó el premio GOTY en The Game Awards 2022?', options: ['Dark Souls III', 'Sekiro', 'Elden Ring', 'Bloodborne'], answer: 2 },
+                    { q: '¿Cómo se llama la inteligencia artificial que acompaña al Jefe Maestro en Halo?', options: ['Cortana', 'GLaDOS', 'SHODAN', 'EDI'], answer: 0 },
+                    { q: '¿Cuál fue la primera consola doméstica de videojuegos comercializada en 1972?', options: ['Atari 2600', 'Magnavox Odyssey', 'NES', 'ColecoVision'], answer: 1 },
+                    { q: '¿Qué combinación clásica inicia el famoso "Código Konami"?', options: ['Arriba, Abajo, Izquierda, Derecha', 'Arriba, Arriba, Abajo, Abajo', 'Izquierda, Derecha, A, B', 'Start, Select, A, B'], answer: 1 },
+                    { q: '¿Cómo se llama la protagonista cazadora de máquinas en "Horizon Zero Dawn"?', options: ['Ellie', 'Aloy', 'Lara Croft', 'Samus Aran'], answer: 1 },
+                    { q: '¿Qué estudio polaco desarrolló "The Witcher 3: Wild Hunt"?', options: ['BioWare', 'CD Projekt Red', 'Obsidian', 'Larian Studios'], answer: 1 },
+                    { q: '¿Cuál es el verdadero nombre de Solid Snake en la saga Metal Gear?', options: ['Jack', 'David', 'John', 'Eli'], answer: 1 },
+                    { q: '¿Qué juego de Valve introdujo la pistola de portales en 2007?', options: ['Half-Life 2', 'Portal', 'Left 4 Dead', 'Team Fortress 2'], answer: 1 },
+                    { q: '¿Quién compuso la icónica música de "Final Fantasy VII" y "One-Winged Angel"?', options: ['Koji Kondo', 'Nobuo Uematsu', 'Yoko Shimomura', 'Yasunori Mitsuda'], answer: 1 },
+                    { q: '¿En qué año se celebró el primer torneo mundial "The International" de Dota 2 con premio de 1 millón de dólares?', options: ['2009', '2011', '2013', '2015'], answer: 1 }
+                ]
+            },
+            novelas: {
+                name: 'Novelas',
+                icon: '📚',
+                accent: 'from-amber-600/20 to-stone-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853186/1796849646552.png',
+                questions: [
+                    { q: '¿Quién escribió la obra maestra "Don Quijote de la Mancha"?', options: ['Lope de Vega', 'Miguel de Cervantes', 'Francisco de Quevedo', 'Calderón de la Barca'], answer: 1 },
+                    { q: '¿Cómo se llama el fiel escudero de Don Quijote?', options: ['Rocinante', 'Sancho Panza', 'Dulcinea', 'Sansón Carrasco'], answer: 1 },
+                    { q: '¿Quién es el autor de "Cien años de soledad"?', options: ['Mario Vargas Llosa', 'Julio Cortázar', 'Gabriel García Márquez', 'Jorge Luis Borges'], answer: 2 },
+                    { q: '¿En qué pueblo ficticio transcurre "Cien años de soledad"?', options: ['Comala', 'Macondo', 'Santa María', 'Vetusta'], answer: 1 },
+                    { q: '¿Quién escribió la saga de novelas de "Harry Potter"?', options: ['Suzanne Collins', 'J.K. Rowling', 'Veronica Roth', 'Stephenie Meyer'], answer: 1 },
+                    { q: '¿Cómo se llama el capitán obsesionado con la ballena blanca en "Moby-Dick"?', options: ['Capitán Nemo', 'Capitán Ahab', 'Capitán Hook', 'Capitán Flint'], answer: 1 },
+                    { q: '¿Quién escribió la distopía "1984" y "Rebelión en la granja"?', options: ['Aldous Huxley', 'George Orwell', 'Ray Bradbury', 'H.G. Wells'], answer: 1 },
+                    { q: '¿Qué novela de Antoine de Saint-Exupéry narra el encuentro con un niño de otro asteroide?', options: ['Vuelo nocturno', 'El Principito', 'Tierra de hombres', 'Ciudadela'], answer: 1 },
+                    { q: '¿Quién escribió "Orgullo y prejuicio" (1813)?', options: ['Charlotte Brontë', 'Jane Austen', 'Emily Brontë', 'Mary Shelley'], answer: 1 },
+                    { q: '¿Qué novela gótica fue escrita por Mary Shelley a los 18 años?', options: ['Drácula', 'Frankenstein', 'El retrato de Dorian Gray', 'Cumbres borrascosas'], answer: 1 },
+                    { q: '¿Quién es el autor de "Crimen y castigo" y "Los hermanos Karamázov"?', options: ['León Tolstói', 'Fiódor Dostoyevski', 'Antón Chéjov', 'Nikolái Gógol'], answer: 1 },
+                    { q: '¿Cómo se llama el protagonista que viaja al pueblo de Comala en "Pedro Páramo"?', options: ['Juan Preciado', 'Pedro Páramo', 'Miguel Páramo', 'Fulgor Sedano'], answer: 0 },
+                    { q: '¿Qué escritor argentino escribió "Rayuela" (1963)?', options: ['Jorge Luis Borges', 'Ernesto Sabato', 'Julio Cortázar', 'Adolfo Bioy Casares'], answer: 2 },
+                    { q: '¿Cómo se llama el conde protagonista de la novela de Alejandro Dumas que busca venganza?', options: ['Edmond Dantès', 'Jean Valjean', 'D’Artagnan', 'Athos'], answer: 0 },
+                    { q: '¿Quién escribió "La metamorfosis", donde Gregorio Samsa despierta convertido en insecto?', options: ['Thomas Mann', 'Franz Kafka', 'Hermann Hesse', 'Stefan Zweig'], answer: 1 },
+                    { q: '¿Qué novela de Umberto Eco transcurre en una abadía medieval con asesinatos misteriosos?', options: ['El péndulo de Foucault', 'El nombre de la rosa', 'Baudolino', 'La isla del día de antes'], answer: 1 },
+                    { q: '¿Quién escribió la monumental novela "En busca del tiempo perdido"?', options: ['Gustave Flaubert', 'Marcel Proust', 'Émile Zola', 'Honoré de Balzac'], answer: 1 },
+                    { q: '¿Cuál es el nombre del protagonista de "El extranjero" de Albert Camus?', options: ['Meursault', 'Rieux', 'Roquentin', 'K.'], answer: 0 },
+                    { q: '¿Qué novela de James Joyce transcurre íntegramente en Dublín el 16 de junio de 1904?', options: ['Retrato del artista adolescente', 'Ulises', 'Finnegans Wake', 'Dublineses'], answer: 1 },
+                    { q: '¿Quién escribió "La casa de los espíritus" (1982)?', options: ['Laura Esquivel', 'Isabel Allende', 'Elena Poniatowska', 'Gioconda Belli'], answer: 1 }
+                ]
+            },
+            ejercicio: {
+                name: 'Ejercicio',
+                icon: '🏋️',
+                accent: 'from-orange-500/20 to-amber-900/20',
+                trophyImg: 'https://res.cloudinary.com/mnfa001m/image/upload/v1796853185/1796849626893.png',
+                questions: [
+                    { q: '¿Cuál es el músculo principal trabajado durante una flexión de pecho (push-up)?', options: ['Bíceps', 'Pectoral mayor', 'Cuádriceps', 'Gemelos'], answer: 1 },
+                    { q: '¿Qué tipo de ejercicio es correr a ritmo moderado durante 30 minutos?', options: ['Anaeróbico puro', 'Aeróbico (cardiovascular)', 'Isométrico', 'Pliométrico'], answer: 1 },
+                    { q: '¿Qué grupo muscular se ubica en la parte frontal del muslo?', options: ['Isquiotibiales', 'Cuádriceps', 'Aductores', 'Sóleo'], answer: 1 },
+                    { q: '¿Cuál es el propósito principal del calentamiento antes de entrenar?', options: ['Agotar el glucógeno', 'Aumentar el flujo sanguíneo y prevenir lesiones', 'Deshidratar el músculo', 'Reducir el ritmo cardíaco'], answer: 1 },
+                    { q: '¿Qué significa la sigla "HIIT" en el entrenamiento físico?', options: ['High Intensity Interval Training', 'Heavy Iron Indoor Training', 'Heart Impact Index Test', 'High Impulse Isometric Tone'], answer: 0 },
+                    { q: '¿Qué ejercicio básico involucra bajar las caderas flexionando rodillas como al sentarse?', options: ['Press militar', 'Sentadilla (Squat)', 'Remo con barra', 'Curl de bíceps'], answer: 1 },
+                    { q: '¿Qué tipo de contracción ocurre cuando sostienes una plancha abdominal sin moverte?', options: ['Concéntrica', 'Excéntrica', 'Isométrica', 'Isocinética'], answer: 2 },
+                    { q: '¿Qué músculo de la espalda da la característica forma de "V" al torso?', options: ['Trapecio superior', 'Dorsal ancho', 'Romboides', 'Infraespinoso'], answer: 1 },
+                    { q: '¿Cuál es el macronutriente esencial para la reparación y síntesis de tejido muscular?', options: ['Proteínas', 'Fibra insoluble', 'Sodio', 'Colesterol'], answer: 0 },
+                    { q: '¿Qué ejercicios conforman el levantamiento de potencia (Powerlifting)?', options: ['Arranque y envión', 'Sentadilla, press de banca y peso muerto', 'Dominadas, fondos y burpees', 'Remo, press militar y zancadas'], answer: 1 },
+                    { q: '¿Qué indica el indicador "VO₂ máx" en un deportista?', options: ['Fuerza máxima de agarre', 'Capacidad máxima del cuerpo para transportar y usar oxígeno', 'Porcentaje de grasa corporal', 'Velocidad máxima de sprint'], answer: 1 },
+                    { q: '¿Qué fase del movimiento ocurre cuando bajas lentamente la barra en un press de banca?', options: ['Fase concéntrica', 'Fase excéntrica', 'Fase isométrica', 'Fase balística'], answer: 1 },
+                    { q: '¿Qué es la hipertrofia muscular?', options: ['Pérdida de masa muscular', 'Aumento del tamaño de las fibras musculares', 'Inflamación de los tendones', 'Rotura fibrilar crónica'], answer: 1 },
+                    { q: '¿Qué músculo se encarga principalmente de la extensión del codo?', options: ['Bíceps braquial', 'Braquiorradial', 'Tríceps braquial', 'Deltoides anterior'], answer: 2 },
+                    { q: '¿Qué es el "DOMS" tras un entrenamiento intenso?', options: ['Un suplemento deportivo', 'Dolor muscular de aparición tardía (agujetas)', 'Un tipo de estiramiento', 'Una lesión ligamentosa grave'], answer: 1 },
+                    { q: '¿Cuál es el sustrato energético inmediato del sistema anaeróbico aláctico (0–10 seg)?', options: ['Ácidos grasos libres', 'Fosfágenos (ATP y Fosfocreatina)', 'Proteínas plasmáticas', 'Cuerpos cetónicos'], answer: 1 },
+                    { q: '¿Qué principio del entrenamiento establece que el estímulo debe aumentar gradualmente?', options: ['Principio de reversibilidad', 'Sobrecarga progresiva', 'Principio de individualidad', 'Especificidad'], answer: 1 },
+                    { q: '¿Qué músculos componen el manguito rotador del hombro?', options: ['Pectoral, deltoides, bíceps y tríceps', 'Supraespinoso, infraespinoso, redondo menor y subescapular', 'Trapecio, dorsal, romboides y elevador', 'Serrato, subclavio, pectoral menor y coracobraquial'], answer: 1 },
+                    { q: '¿Qué nombre recibe el ácido que se acumula durante esfuerzos anaeróbicos glucolíticos intensos?', options: ['Ácido úrico', 'Lactato / Ácido láctico', 'Ácido fólico', 'Ácido cítrico'], answer: 1 },
+                    { q: '¿Qué frecuencia cardíaca máxima teórica suele estimarse con la fórmula clásica de Tanaka?', options: ['220 - edad', '208 - (0.7 × edad)', '190 - (0.5 × edad)', '210 - (0.8 × edad)'], answer: 1 }
+                ]
+            }
+        };
+
+        /**
+         * ESTADO GLOBAL Y PERSISTENCIA
+         */
+        const STORAGE_KEY = 'haxor_juega_aprende_progress_v2';
+        let playerProgress = loadProgress();
+        let currentCategoryKey = null;
+        let currentQuestionIndex = 0;
+        let isAnswering = false;
+        let soundEnabled = true;
+
+        /**
+         * CRONÓGRAFO DE VANGUARDIA (20 SEGUNDOS POR PREGUNTA)
+         */
+        const QUESTION_TIME_LIMIT = 20;
+        const TIMER_RING_CIRCUMFERENCE = 207.35;
+        let questionTimerRaf = null;
+        let questionStartTime = 0;
+        let lastCountdownBeepSec = null;
+
+        function stopQuestionTimer() {
+            if (questionTimerRaf !== null) {
+                cancelAnimationFrame(questionTimerRaf);
+                questionTimerRaf = null;
+            }
+        }
+
+        function resetTimerVisuals() {
+            const hud = document.getElementById('timer-hud');
+            const ring = document.getElementById('timer-ring-progress');
+            const secText = document.getElementById('timer-seconds-text');
+            const unitLabel = document.getElementById('timer-unit-label');
+            const topBar = document.getElementById('question-timer-bar');
+
+            hud.classList.remove('timer-hud-amber', 'timer-hud-danger');
+            hud.classList.add('timer-hud-gold');
+            ring.setAttribute('stroke', 'url(#timerGradGold)');
+            ring.style.strokeDashoffset = '0';
+            secText.textContent = '20.0';
+            secText.className = 'font-display text-base sm:text-lg font-black text-gold-light tracking-tight';
+            unitLabel.className = 'text-[8px] font-extrabold tracking-[0.2em] text-gold/80 uppercase mt-0.5';
+            topBar.style.width = '100%';
+            topBar.className = 'h-full bg-gradient-to-r from-gold-dark via-gold to-gold-light transition-colors duration-300';
+        }
+
+        function startQuestionTimer() {
+            stopQuestionTimer();
+            resetTimerVisuals();
+            questionStartTime = performance.now();
+            lastCountdownBeepSec = null;
+
+            const hud = document.getElementById('timer-hud');
+            const ring = document.getElementById('timer-ring-progress');
+            const secText = document.getElementById('timer-seconds-text');
+            const unitLabel = document.getElementById('timer-unit-label');
+            const topBar = document.getElementById('question-timer-bar');
+
+            function updateTimerFrame(now) {
+                if (isAnswering) return;
+
+                const elapsedSec = (now - questionStartTime) / 1000;
+                const remaining = Math.max(0, QUESTION_TIME_LIMIT - elapsedSec);
+                const ratio = remaining / QUESTION_TIME_LIMIT;
+
+                secText.textContent = remaining.toFixed(1);
+                ring.style.strokeDashoffset = (TIMER_RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
+                topBar.style.width = `${(ratio * 100).toFixed(2)}%`;
+
+                if (remaining <= 5.0) {
+                    if (!hud.classList.contains('timer-hud-danger')) {
+                        hud.classList.remove('timer-hud-gold', 'timer-hud-amber');
+                        hud.classList.add('timer-hud-danger');
+                        ring.setAttribute('stroke', 'url(#timerGradDanger)');
+                        secText.className = 'font-display text-base sm:text-lg font-black text-rose-400 tracking-tight';
+                        unitLabel.className = 'text-[8px] font-extrabold tracking-[0.2em] text-rose-400 uppercase mt-0.5';
+                        topBar.className = 'h-full bg-gradient-to-r from-rose-700 via-rose-500 to-rose-300';
+                    }
+                    const wholeSec = Math.ceil(remaining);
+                    if (wholeSec > 0 && wholeSec !== lastCountdownBeepSec) {
+                        lastCountdownBeepSec = wholeSec;
+                        playSound('tickUrgent');
+                    }
+                } else if (remaining <= 10.0) {
+                    if (!hud.classList.contains('timer-hud-amber')) {
+                        hud.classList.remove('timer-hud-gold', 'timer-hud-danger');
+                        hud.classList.add('timer-hud-amber');
+                        ring.setAttribute('stroke', 'url(#timerGradAmber)');
+                        secText.className = 'font-display text-base sm:text-lg font-black text-amber-300 tracking-tight';
+                        unitLabel.className = 'text-[8px] font-extrabold tracking-[0.2em] text-amber-400 uppercase mt-0.5';
+                        topBar.className = 'h-full bg-gradient-to-r from-amber-600 via-amber-400 to-yellow-200';
+                    }
+                }
+
+                if (remaining <= 0) {
+                    handleQuestionTimeout();
+                } else {
+                    questionTimerRaf = requestAnimationFrame(updateTimerFrame);
+                }
+            }
+
+            questionTimerRaf = requestAnimationFrame(updateTimerFrame);
+        }
+
+        function handleQuestionTimeout() {
+            if (isAnswering) return;
+            isAnswering = true;
+            stopQuestionTimer();
+
+            const cat = GAME_DATA[currentCategoryKey];
+            const qObj = cat.questions[currentQuestionIndex];
+            const correctIndex = qObj.answer;
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`opt-btn-${i}`).disabled = true;
+            }
+
+            document.getElementById(`opt-btn-${correctIndex}`).classList.add('option-correct');
+            document.getElementById('question-box').classList.add('animate-shake');
+            document.getElementById('status-text').textContent = '¡TIEMPO AGOTADO! Se acabaron los 20 segundos.';
+            document.getElementById('status-text').className = 'text-sm font-extrabold text-rose-400 tracking-wider uppercase';
+            playSound('wrong');
+
+            setTimeout(() => {
+                showGameOver(qObj.options[correctIndex], true);
+            }, 1300);
+        }
+
+        /**
+         * CONFIGURACIÓN DE FIREBASE FIRESTORE + AUTH ANÓNIMA
+         * Pega aquí las credenciales reales de tu proyecto en Firebase Console
+         * (Configuración del proyecto -> Tus apps -> App web).
+         */
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyD4gbJ9Vu03oPeJOATXvVK_cCwenKZMsVo",
+            authDomain: "juega-y-aprende-haxor.firebaseapp.com",
+            projectId: "juega-y-aprende-haxor",
+            storageBucket: "juega-y-aprende-haxor.firebasestorage.app",
+            messagingSenderId: "679126287873",
+            appId: "1:679126287873:web:d654372824aa12e45ae200",
+            measurementId: "G-FPMZ0V5H2H"
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUserUid = null;
+        let isFirebaseReady = false;
+
+        function setCloudStatusUI(connected, labelText, uidText) {
+            const dot = document.getElementById('cloud-status-dot');
+            const label = document.getElementById('cloud-status-label');
+            const modalStatus = document.getElementById('cloud-modal-status');
+            const modalUid = document.getElementById('cloud-modal-uid');
+
+            if (dot) {
+                dot.className = connected
+                    ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                    : 'w-2 h-2 rounded-full bg-amber-400';
+            }
+            if (label) label.textContent = connected ? 'Firestore OK' : 'Local';
+            if (modalStatus) {
+                modalStatus.textContent = labelText;
+                modalStatus.className = connected ? 'font-bold text-emerald-400' : 'font-bold text-amber-300';
+            }
+            if (modalUid && uidText) modalUid.textContent = uidText;
+        }
+
+        async function initFirebaseCloud() {
+            const hasPlaceholder = !FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.includes('TU_API_KEY');
+            if (hasPlaceholder || typeof firebase === 'undefined') {
+                setCloudStatusUI(false, 'Modo Local (pega tu FIREBASE_CONFIG en el código)', 'local-device');
+                return;
+            }
+
+            try {
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(FIREBASE_CONFIG);
+                }
+                auth = firebase.auth();
+                db = firebase.firestore();
+
+                const cred = await auth.signInAnonymously();
+                currentUserUid = cred.user.uid;
+                isFirebaseReady = true;
+                setCloudStatusUI(true, 'Sincronizado en tiempo real con Firestore', currentUserUid);
+
+                await syncProgressFromFirestore();
+            } catch (err) {
+                console.warn('Error inicializando Firebase:', err);
+                setCloudStatusUI(false, 'Sin conexión a Firestore (usando respaldo local)', 'offline');
+            }
+        }
+
+        async function syncProgressFromFirestore() {
+            if (!isFirebaseReady || !db || !currentUserUid) return;
+            try {
+                const userRef = db.collection('juega_y_aprende_users').doc(currentUserUid);
+                const snap = await userRef.get();
+
+                if (snap.exists) {
+                    const cloudData = snap.data();
+                    // Fusión segura: prevalece el mayor progreso/saldo sin perder datos locales
+                    playerProgress.coins = Math.max(playerProgress.coins || 0, cloudData.coins || 0);
+                    Object.keys(GAME_DATA).forEach(key => {
+                        const localCat = playerProgress[key] || { silver: 0, gold: 0, best: 0 };
+                        const cloudCat = (cloudData.categories && cloudData.categories[key]) || { silver: 0, gold: 0, best: 0 };
+                        playerProgress[key] = {
+                            silver: Math.max(localCat.silver, cloudCat.silver),
+                            gold: Math.max(localCat.gold, cloudCat.gold),
+                            best: Math.max(localCat.best, cloudCat.best)
+                        };
+                    });
+                }
+
+                // Cargar códigos oficiales del usuario desde la colección `juega_y_aprende_codes`
+                const codesSnap = await db.collection('juega_y_aprende_codes')
+                    .where('uid', '==', currentUserUid)
+                    .get();
+
+                if (!codesSnap.empty) {
+                    const cloudCodes = [];
+                    codesSnap.forEach(doc => cloudCodes.push(doc.data()));
+                    cloudCodes.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    playerProgress.redeemed = cloudCodes;
+                }
+
+                saveProgress(false);
+                await pushProgressToFirestore();
+            } catch (err) {
+                console.warn('Error sincronizando datos desde Firestore:', err);
+            }
+        }
+
+        async function pushProgressToFirestore() {
+            if (!isFirebaseReady || !db || !currentUserUid) return;
+            try {
+                const categoriesPayload = {};
+                Object.keys(GAME_DATA).forEach(key => {
+                    categoriesPayload[key] = playerProgress[key] || { silver: 0, gold: 0, best: 0 };
+                });
+
+                await db.collection('juega_y_aprende_users').doc(currentUserUid).set({
+                    uid: currentUserUid,
+                    coins: playerProgress.coins || 0,
+                    categories: categoriesPayload,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            } catch (err) {
+                console.warn('No se pudo subir progreso a Firestore:', err);
+            }
+        }
+
+        const ADMIN_MASTER_PIN = '02278849';
+
+        function openCloudInfoModal() {
+            playSound('click');
+            document.getElementById('admin-verify-result').classList.add('hidden');
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-pin-error').classList.add('hidden');
+            document.getElementById('admin-pin-gate').classList.remove('hidden');
+            document.getElementById('admin-unlocked-content').classList.add('hidden');
+            const badge = document.getElementById('admin-lock-badge');
+            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35';
+            badge.innerHTML = '<i class="fa-solid fa-lock mr-1"></i>Bloqueado';
+            openModal('cloud-modal');
+        }
+
+        function unlockAdminPanel() {
+            const pinInput = document.getElementById('admin-pin-input');
+            const errEl = document.getElementById('admin-pin-error');
+            if ((pinInput.value || '').trim() === ADMIN_MASTER_PIN) {
+                playSound('correct');
+                errEl.classList.add('hidden');
+                document.getElementById('admin-pin-gate').classList.add('hidden');
+                document.getElementById('admin-unlocked-content').classList.remove('hidden');
+                const badge = document.getElementById('admin-lock-badge');
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35';
+                badge.innerHTML = '<i class="fa-solid fa-lock-open mr-1"></i>Autorizado';
+            } else {
+                playSound('wrong');
+                errEl.classList.remove('hidden');
+                pinInput.value = '';
+                pinInput.focus();
+            }
+        }
+
+        function openCoinsModal() {
+            playSound('click');
+            updateTrophyUI();
+            openModal('coins-modal');
+        }
+
+        /**
+         * CATÁLOGO DE RECOMPENSAS DE LA TIENDA HAXOR'S COMPANY
+         */
+        const HAXOR_WHATSAPP_NUMBER = '573042911117';
+        const STORE_ITEMS = [
+            {
+                id: 'web-discount-20',
+                tag: 'BONO DIRECTO',
+                title: '20% de Descuento en Web',
+                desc: 'Aplica en tu Página Web de Alta Gama o paquete con Panel de Control en tiempo real.',
+                cost: 1500,
+                icon: 'fa-percent',
+                prefix: 'WEB20'
+            },
+            {
+                id: 'extra-revisions',
+                tag: 'MEJORA VIP',
+                title: 'Pack +3 Modificaciones Extra',
+                desc: 'Suma 3 rondas adicionales de ajustes personalizados sobre cualquier proyecto activo.',
+                cost: 2000,
+                icon: 'fa-wand-magic-sparkles',
+                prefix: 'VIPMOD'
+            },
+            {
+                id: 'logo-pro',
+                tag: 'IDENTIDAD DE MARCA',
+                title: 'Logo Profesional IA + Humano',
+                desc: 'Diseño de logotipo exclusivo de alta resolución para tu marca o emprendimiento.',
+                cost: 3500,
+                icon: 'fa-pen-nib',
+                prefix: 'LOGO'
+            },
+            {
+                id: 'promo-video',
+                tag: 'MARKETING VIRAL',
+                title: 'Video Publicitario con IA',
+                desc: 'Clip promocional de alto impacto listo para Reels, TikTok y anuncios de tu negocio.',
+                cost: 5000,
+                icon: 'fa-film',
+                prefix: 'VIDEO'
+            },
+            {
+                id: 'web-voucher-250',
+                tag: 'BONO ÉLITE',
+                title: 'Bono $250.000 COP para Web',
+                desc: 'Descuento directo de $250.000 COP aplicable a tu Página Web de Alta Gama.',
+                cost: 8000,
+                icon: 'fa-gem',
+                prefix: 'BONO250'
+            }
+        ];
+
+        function calculateQuestionCoins(roundNum, elapsedSec) {
+            let base = 10;
+            if (roundNum > 15) base = 50;
+            else if (roundNum > 10) base = 35;
+            else if (roundNum > 5) base = 20;
+            const speedBonus = elapsedSec <= 5.0 ? 5 : 0;
+            return base + speedBonus;
+        }
+
+        function addCoins(amount) {
+            if (typeof playerProgress.coins !== 'number') playerProgress.coins = 0;
+            playerProgress.coins += amount;
+            saveProgress(true);
+        }
+
+        function loadProgress() {
+            const defaultData = { coins: 0, redeemed: [] };
+            Object.keys(GAME_DATA).forEach(key => {
+                defaultData[key] = { silver: 0, gold: 0, best: 0 };
+            });
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return defaultData;
+                const parsed = JSON.parse(raw);
+                if (typeof parsed.coins !== 'number') parsed.coins = 0;
+                if (!Array.isArray(parsed.redeemed)) parsed.redeemed = [];
+                Object.keys(GAME_DATA).forEach(key => {
+                    if (!parsed[key]) parsed[key] = { silver: 0, gold: 0, best: 0 };
+                });
+                return parsed;
+            } catch (e) {
+                return defaultData;
+            }
+        }
+
+        function saveProgress(syncCloud = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(playerProgress));
+            } catch (e) {
+                console.warn('No se pudo guardar el progreso localmente.');
+            }
+            updateTrophyUI();
+            renderCategories();
+            if (syncCloud) {
+                pushProgressToFirestore();
+            }
+        }
+
+        /**
+         * SINTETIZADOR DE SONIDO WEB AUDIO API
+         */
+        let audioCtx = null;
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            } else if (type === 'tickUrgent') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(980, now);
+                osc.frequency.exponentialRampToValueAtTime(640, now + 0.07);
+                gain.gain.setValueAtTime(0.09, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'suspense') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(330, now + 0.45);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            } else if (type === 'correct') {
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.type = 'triangle';
+                    o.frequency.setValueAtTime(freq, now + idx * 0.07);
+                    g.gain.setValueAtTime(0.12, now + idx * 0.07);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.35);
+                    o.connect(g);
+                    g.connect(ctx.destination);
+                    o.start(now + idx * 0.07);
+                    o.stop(now + idx * 0.07 + 0.35);
+                });
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.linearRampToValueAtTime(95, now + 0.55);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                osc.start(now);
+                osc.stop(now + 0.6);
+            } else if (type === 'fanfare') {
+                const chord = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+                chord.forEach((freq, idx) => {
+                    const o = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(freq, now + idx * 0.09);
+                    g.gain.setValueAtTime(0.14, now + idx * 0.09);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.9);
+                    o.connect(g);
+                    g.connect(ctx.destination);
+                    o.start(now + idx * 0.09);
+                    o.stop(now + idx * 0.09 + 0.9);
+                });
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-500';
+            if (soundEnabled) playSound('click');
+        }
+
+        /**
+         * RENDERIZADO DE PANTALLA PRINCIPAL Y VITRINA DE TROFEOS
+         */
+        function getTrophyFallbackSVG(title) {
+            const safeText = encodeURIComponent(title.toUpperCase());
+            return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23F9E29C'/><stop offset='50%' stop-color='%23D4AF37'/><stop offset='100%' stop-color='%23AA7C11'/></linearGradient></defs><path d='M45 25 h70 v42 c0 24-16 42-35 42 s-35-18-35-42 z' fill='url(%23g)'/><path d='M45 35 h-16 c-6 0-10 6-10 14 c0 16 12 26 26 26' fill='none' stroke='%23D4AF37' stroke-width='7'/><path d='M115 35 h16 c6 0 10 6 10 14 c0 16-12 26-26 26' fill='none' stroke='%23D4AF37' stroke-width='7'/><rect x='71' y='108' width='18' height='26' fill='url(%23g)'/><rect x='48' y='134' width='64' height='12' rx='4' fill='%23D4AF37'/><rect x='38' y='146' width='84' height='18' rx='4' fill='%2316161c' stroke='%23D4AF37' stroke-width='2'/><text x='80' y='158' text-anchor='middle' font-family='sans-serif' font-size='10' font-weight='bold' fill='%23F9E29C'>${safeText}</text></svg>`;
+        }
+
+        function initOfficialIcons() {
+            const silverTargets = ['header-silver-img', 'modal-silver-icon', 'silver-ceremony-img', 'fail-silver-img'];
+            silverTargets.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.onerror = function() {
+                        this.onerror = null;
+                        this.src = SILVER_MEDAL_FALLBACK_SVG;
+                    };
+                    el.src = SILVER_MEDAL_URL;
+                }
+            });
+
+            const goldImg = document.getElementById('gold-trophy-img');
+            if (goldImg) {
+                goldImg.onerror = function() {
+                    this.onerror = null;
+                    const name = currentCategoryKey ? GAME_DATA[currentCategoryKey].name : 'CAMPEÓN';
+                    this.src = getTrophyFallbackSVG(name);
+                };
+            }
+        }
+
+        function updateTrophyUI() {
+            let totalSilver = 0;
+            let unlockedUniqueCups = 0;
+            const totalCategories = Object.keys(GAME_DATA).length;
+
+            Object.values(playerProgress).forEach(p => {
+                totalSilver += p.silver;
+                if (p.gold > 0) unlockedUniqueCups++;
+            });
+
+            const coins = playerProgress.coins || 0;
+            const redeemedList = playerProgress.redeemed || [];
+            document.getElementById('header-silver-count').textContent = totalSilver;
+            document.getElementById('trophy-btn-badge').textContent = `${unlockedUniqueCups}/${totalCategories}`;
+            document.getElementById('modal-unlocked-cups').textContent = `${unlockedUniqueCups} / ${totalCategories}`;
+            document.getElementById('modal-silver-medals').textContent = totalSilver;
+
+            const headerCoins = document.getElementById('header-coins-count');
+            const modalCoins = document.getElementById('coins-modal-balance');
+            const storeCoins = document.getElementById('store-modal-coins');
+            const redeemedBadge = document.getElementById('redeemed-count-badge');
+            if (headerCoins) headerCoins.textContent = coins.toLocaleString('es-CO');
+            if (modalCoins) modalCoins.textContent = coins.toLocaleString('es-CO');
+            if (storeCoins) storeCoins.textContent = coins.toLocaleString('es-CO');
+            if (redeemedBadge) redeemedBadge.textContent = redeemedList.length;
+        }
+
+        function openStoreModal() {
+            playSound('click');
+            updateTrophyUI();
+            switchStoreTab('catalog');
+            openModal('store-modal');
+        }
+
+        function switchStoreTab(tab) {
+            const catBtn = document.getElementById('tab-store-catalog');
+            const histBtn = document.getElementById('tab-store-history');
+            const catView = document.getElementById('store-catalog-view');
+            const histView = document.getElementById('store-history-view');
+
+            if (tab === 'catalog') {
+                catBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-gold text-obsidian cursor-pointer transition';
+                histBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-obsidian border border-gold/30 text-gold-light hover:border-gold cursor-pointer transition flex items-center gap-1.5';
+                catView.classList.remove('hidden');
+                catView.classList.add('grid');
+                histView.classList.add('hidden');
+                histView.classList.remove('flex');
+                renderStoreCatalog();
+            } else {
+                histBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-gold text-obsidian cursor-pointer transition flex items-center gap-1.5';
+                catBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-obsidian border border-gold/30 text-gold-light hover:border-gold cursor-pointer transition';
+                histView.classList.remove('hidden');
+                histView.classList.add('flex');
+                catView.classList.add('hidden');
+                catView.classList.remove('grid');
+                renderStoreHistory();
+            }
+        }
+
+        function renderStoreCatalog() {
+            const grid = document.getElementById('store-catalog-view');
+            const coins = playerProgress.coins || 0;
+            grid.innerHTML = '';
+
+            STORE_ITEMS.forEach(item => {
+                const canAfford = coins >= item.cost;
+                const progressPct = Math.min(100, Math.round((coins / item.cost) * 100));
+
+                const card = document.createElement('div');
+                card.className = canAfford
+                    ? 'rounded-2xl p-4 sm:p-5 bg-gradient-to-b from-gold/20 via-obsidian to-obsidian border-2 border-gold shadow-[0_0_25px_rgba(212,175,55,0.22)] flex flex-col justify-between'
+                    : 'rounded-2xl p-4 sm:p-5 bg-obsidian/95 border border-gold/25 flex flex-col justify-between';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[10px] font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-full bg-gold/15 border border-gold/35 text-gold-light">
+                                ${item.tag}
+                            </span>
+                            <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-white mb-1.5">${item.title}</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">${item.desc}</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                            <span class="text-slate-400">Valor del canje</span>
+                            <span class="text-gold-light flex items-center gap-1">
+                                <i class="fa-solid fa-coins text-gold"></i> ${item.cost.toLocaleString('es-CO')}
+                            </span>
+                        </div>
+                        <div class="w-full h-1.5 bg-black/80 rounded-full overflow-hidden mb-3.5 border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-gold-dark to-gold-light rounded-full transition-all duration-500" style="width: ${progressPct}%"></div>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="confirmRedeemItem('${item.id}')"
+                            ${canAfford ? '' : 'disabled'}
+                            class="${canAfford
+                                ? 'btn-gold w-full py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider cursor-pointer flex items-center justify-center gap-2'
+                                : 'w-full py-2.5 px-4 rounded-xl bg-white/5 border border-slate-800 text-slate-500 text-xs font-bold uppercase tracking-wider cursor-not-allowed'}"
+                        >
+                            ${canAfford
+                                ? '<i class="fa-solid fa-check-circle"></i> Canjear Ahora'
+                                : `Te faltan ${(item.cost - coins).toLocaleString('es-CO')} coins`}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function confirmRedeemItem(itemId) {
+            const item = STORE_ITEMS.find(i => i.id === itemId);
+            if (!item || (playerProgress.coins || 0) < item.cost) return;
+
+            playSound('click');
+            openConfirmModal(
+                `¿Canjear ${item.title}?`,
+                `Se descontarán ${item.cost.toLocaleString('es-CO')} Haxor Coins de tu saldo y se generará tu código oficial de Haxor's Company.`,
+                () => executeRedeemItem(item)
+            );
+        }
+
+        function generateUniqueVoucherCode(prefix) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let suffix = '';
+            for (let i = 0; i < 6; i++) {
+                suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return `HAXOR-${prefix}-${suffix}`;
+        }
+
+        async function executeRedeemItem(item) {
+            if ((playerProgress.coins || 0) < item.cost) return;
+
+            const code = generateUniqueVoucherCode(item.prefix);
+            const dateStr = new Date().toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
+            const record = {
+                code,
+                itemId: item.id,
+                title: item.title,
+                cost: item.cost,
+                date: dateStr,
+                status: 'activo',
+                uid: currentUserUid || 'local-device',
+                createdAtMs: Date.now()
+            };
+
+            // Si Firestore está activo, ejecutamos una transacción atómica en la nube
+            if (isFirebaseReady && db && currentUserUid) {
+                try {
+                    const userRef = db.collection('juega_y_aprende_users').doc(currentUserUid);
+                    const codeRef = db.collection('juega_y_aprende_codes').doc(code);
+
+                    await db.runTransaction(async (tx) => {
+                        const userDoc = await tx.get(userRef);
+                        const cloudCoins = userDoc.exists && typeof userDoc.data().coins === 'number'
+                            ? userDoc.data().coins
+                            : playerProgress.coins;
+
+                        if (cloudCoins < item.cost) {
+                            throw new Error('Saldo insuficiente en la nube.');
+                        }
+
+                        tx.set(userRef, {
+                            uid: currentUserUid,
+                            coins: cloudCoins - item.cost,
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        }, { merge: true });
+
+                        tx.set(codeRef, {
+                            ...record,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            usedAt: null
+                        });
+                    });
+                } catch (err) {
+                    alert('No se pudo procesar el canje en Firestore: ' + err.message);
+                    return;
+                }
+            }
+
+            playerProgress.coins -= item.cost;
+            playerProgress.redeemed.unshift(record);
+            saveProgress(false);
+            renderStoreCatalog();
+
+            playSound('fanfare');
+            launchConfetti('gold');
+
+            document.getElementById('redeem-item-title').textContent = item.title;
+            document.getElementById('redeem-code-display').textContent = code;
+
+            const waMessage = encodeURIComponent(
+                `¡Hola Giovanny! Acabo de canjear el premio "${item.title}" en Juega y Aprende de Haxor's Company.
+
+Código único de verificación: ${code}`
+            );
+            document.getElementById('redeem-whatsapp-link').href = `https://wa.me/${HAXOR_WHATSAPP_NUMBER}?text=${waMessage}`;
+
+            openModal('redeem-success-modal');
+        }
+
+        async function verifyAndConsumeCode() {
+            const input = document.getElementById('admin-verify-input');
+            const resultBox = document.getElementById('admin-verify-result');
+            const rawCode = (input.value || '').trim().toUpperCase();
+
+            if (!rawCode) return;
+            resultBox.classList.remove('hidden');
+
+            if (!isFirebaseReady || !db) {
+                const localMatch = (playerProgress.redeemed || []).find(r => r.code === rawCode);
+                if (!localMatch) {
+                    resultBox.className = 'rounded-2xl p-3.5 text-xs border border-rose-500/50 bg-rose-500/10 text-rose-300';
+                    resultBox.innerHTML = '<strong>❌ Código no encontrado localmente.</strong> Conecta Firebase Firestore para validar códigos de cualquier cliente.';
+                    return;
+                }
+                if (localMatch.status === 'usado') {
+                    resultBox.className = 'rounded-2xl p-3.5 text-xs border border-amber-500/50 bg-amber-500/10 text-amber-300';
+                    resultBox.innerHTML = `<strong>⚠️ Código ya utilizado:</strong> ${localMatch.title} (${localMatch.date}).`;
+                    return;
+                }
+                localMatch.status = 'usado';
+                saveProgress(false);
+                renderStoreHistory();
+                resultBox.className = 'rounded-2xl p-3.5 text-xs border border-emerald-500/50 bg-emerald-500/10 text-emerald-300';
+                resultBox.innerHTML = `<strong>✅ Código auténtico validado y marcado como USADO:</strong> ${localMatch.title}.`;
+                return;
+            }
+
+            try {
+                const codeRef = db.collection('juega_y_aprende_codes').doc(rawCode);
+                await db.runTransaction(async (tx) => {
+                    const snap = await tx.get(codeRef);
+                    if (!snap.exists) {
+                        throw new Error('NOT_FOUND');
+                    }
+                    const data = snap.data();
+                    if (data.status === 'usado') {
+                        throw new Error('ALREADY_USED|' + (data.title || 'Premio'));
+                    }
+                    tx.update(codeRef, {
+                        status: 'usado',
+                        usedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+
+                    resultBox.className = 'rounded-2xl p-3.5 text-xs border border-emerald-500/50 bg-emerald-500/10 text-emerald-300';
+                    resultBox.innerHTML = `<strong>✅ CÓDIGO AUTÉNTICO Y VALIDADO:</strong><br>Premio: <strong>${data.title}</strong><br>Estado actualizado a <strong>USADO (un solo uso)</strong>.`;
+                });
+
+                const localItem = (playerProgress.redeemed || []).find(r => r.code === rawCode);
+                if (localItem) {
+                    localItem.status = 'usado';
+                    saveProgress(false);
+                    renderStoreHistory();
+                }
+            } catch (err) {
+                if (err.message === 'NOT_FOUND') {
+                    resultBox.className = 'rounded-2xl p-3.5 text-xs border border-rose-500/50 bg-rose-500/10 text-rose-300';
+                    resultBox.innerHTML = '<strong>❌ CÓDIGO FALSO O INEXISTENTE:</strong> No figura en la base de datos oficial de Haxor\'s Company.';
+                } else if (err.message.startsWith('ALREADY_USED|')) {
+                    const title = err.message.split('|')[1];
+                    resultBox.className = 'rounded-2xl p-3.5 text-xs border border-amber-500/50 bg-amber-500/10 text-amber-300';
+                    resultBox.innerHTML = `<strong>⚠️ ESTE CÓDIGO YA FUE USADO ANTERIORMENTE:</strong><br>Premio: <strong>${title}</strong>. No es válido para un segundo reclamo.`;
+                } else {
+                    resultBox.className = 'rounded-2xl p-3.5 text-xs border border-rose-500/50 bg-rose-500/10 text-rose-300';
+                    resultBox.innerHTML = 'Error al consultar Firestore: ' + err.message;
+                }
+            }
+        }
+
+        function renderStoreHistory() {
+            const container = document.getElementById('store-history-view');
+            const list = playerProgress.redeemed || [];
+            container.innerHTML = '';
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-obsidian/80 border border-gold/20 rounded-2xl p-8 text-center my-auto">
+                        <i class="fa-solid fa-ticket text-3xl text-gold/50 mb-2"></i>
+                        <h4 class="font-display text-base font-bold text-white mb-1">Aún no has canjeado servicios</h4>
+                        <p class="text-xs text-slate-400">Acumula Haxor Coins jugando y cambia tus monedas por diseños de logos, videos o páginas web.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach(entry => {
+                const isUsed = entry.status === 'usado';
+                const waMessage = encodeURIComponent(
+                    `¡Hola Giovanny! Quiero hacer válido mi premio "${entry.title}" de Juega y Aprende.
+
+Código: ${entry.code}`
+                );
+                const row = document.createElement('div');
+                row.className = isUsed
+                    ? 'bg-obsidian/60 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 opacity-75'
+                    : 'bg-obsidian/90 border border-gold/35 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3';
+                row.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-bold text-slate-400 uppercase">${entry.date} • ${entry.cost.toLocaleString('es-CO')} Coins</span>
+                            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase ${isUsed ? 'bg-slate-700 text-slate-300' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'}">
+                                ${isUsed ? 'Usado' : 'Activo'}
+                            </span>
+                        </div>
+                        <h4 class="font-display text-sm sm:text-base font-extrabold text-white mt-0.5">${entry.title}</h4>
+                        <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-gold/15 border border-gold/40 text-gold-light font-mono text-xs font-bold select-all">${entry.code}</span>
+                    </div>
+                    ${isUsed
+                        ? '<span class="px-4 py-2 rounded-xl bg-slate-800 text-slate-400 text-xs font-bold uppercase">Canjeado</span>'
+                        : `<a href="https://wa.me/${HAXOR_WHATSAPP_NUMBER}?text=${waMessage}" target="_blank" rel="noopener noreferrer" class="btn-gold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp"></i> Reclamar
+                           </a>`
+                    }
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function renderTrophiesGallery() {
+            const grid = document.getElementById('trophies-gallery-grid');
+            grid.innerHTML = '';
+
+            Object.entries(GAME_DATA).forEach(([key, cat]) => {
+                const stats = playerProgress[key] || { silver: 0, gold: 0, best: 0 };
+                const isUnlocked = stats.gold > 0;
+                const fallbackSvg = getTrophyFallbackSVG(cat.name);
+
+                const card = document.createElement('div');
+                card.className = isUnlocked
+                    ? 'trophy-slot-card rounded-2xl p-3.5 sm:p-4 bg-gradient-to-b from-gold/25 via-obsidian to-obsidian border-2 border-gold shadow-[0_0_32px_rgba(212,175,55,0.3)] flex flex-col items-center justify-between text-center relative overflow-hidden'
+                    : 'trophy-slot-card rounded-2xl p-3.5 sm:p-4 bg-obsidian/95 border border-slate-800/90 flex flex-col items-center justify-between text-center relative overflow-hidden';
+
+                card.innerHTML = `
+                    ${isUnlocked ? '<div class="absolute -top-6 w-28 h-28 rounded-full bg-gold/25 blur-xl pointer-events-none"></div>' : ''}
+                    <div class="w-full flex items-center justify-between text-[11px] font-bold mb-1 relative z-10">
+                        <span class="${isUnlocked ? 'text-gold-light' : 'text-slate-500'} flex items-center gap-1">
+                            <span>${cat.icon}</span>
+                            <span class="truncate">${cat.name}</span>
+                        </span>
+                        ${stats.silver > 0 ? `<span class="text-slate-200 bg-slate-800/90 px-1.5 py-0.5 rounded-md border border-slate-500/40 text-[10px] inline-flex items-center gap-1"><img src="${SILVER_MEDAL_URL}" onerror="this.onerror=null;this.src='${SILVER_MEDAL_FALLBACK_SVG}'" class="w-3.5 h-3.5 object-contain">×${stats.silver}</span>` : ''}
+                    </div>
+
+                    <div class="relative w-full h-36 sm:h-40 my-1.5 flex items-center justify-center rounded-xl ${isUnlocked ? 'bg-gradient-to-b from-gold/15 to-transparent' : 'bg-white/[0.02] border border-dashed border-slate-800/80'}">
+                        ${isUnlocked ? '<div class="absolute bottom-2 w-24 h-3.5 rounded-full bg-gold/45 blur-md"></div>' : '<div class="absolute bottom-2 w-20 h-2.5 rounded-full bg-black/90 blur-sm"></div>'}
+                        <img
+                            src="${cat.trophyImg}"
+                            onerror="this.onerror=null;this.src='${fallbackSvg}'"
+                            alt="Copa ${cat.name}"
+                            class="w-32 h-32 sm:w-36 sm:h-36 object-contain relative z-10 ${isUnlocked ? 'trophy-unlocked animate-float' : 'trophy-locked'}"
+                        >
+                    </div>
+
+                    <div class="w-full pt-2 border-t ${isUnlocked ? 'border-gold/30' : 'border-slate-800/80'} relative z-10">
+                        <h4 class="font-display text-xs sm:text-sm font-extrabold tracking-wide ${isUnlocked ? 'text-gold-metallic' : 'text-slate-500'}">
+                            Copa ${cat.name}
+                        </h4>
+                        ${isUnlocked
+                            ? `<span class="mt-1 inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-0.5 rounded-full">
+                                 <i class="fa-solid fa-check text-[9px]"></i> Conquistada ×${stats.gold}
+                               </span>`
+                            : `<span class="mt-1 inline-block text-[10px] sm:text-[11px] font-semibold text-slate-500">
+                                 Bloqueada (${stats.best}/20)
+                               </span>`
+                        }
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openTrophiesModal() {
+            playSound('click');
+            updateTrophyUI();
+            renderTrophiesGallery();
+            openModal('trophies-modal');
+        }
+
+        function viewTrophiesAfterWin() {
+            playSound('click');
+            closeModal('gold-modal');
+            goHome();
+            openTrophiesModal();
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categories-grid');
+            grid.innerHTML = '';
+
+            Object.entries(GAME_DATA).forEach(([key, cat]) => {
+                const stats = playerProgress[key] || { silver: 0, gold: 0, best: 0 };
+                const percent = Math.round((stats.best / 20) * 100);
+
+                const card = document.createElement('div');
+                card.className = 'luxury-card rounded-3xl p-5 flex flex-col justify-between cursor-pointer group';
+                card.onclick = () => startCategory(key);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${cat.accent} border border-gold/30 flex items-center justify-center text-2xl shadow-inner group-hover:scale-110 transition-transform">
+                                ${cat.icon}
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-1 rounded-lg text-xs font-bold inline-flex items-center gap-1 ${stats.silver > 0 ? 'bg-slate-400/20 text-white border border-slate-300/40' : 'bg-white/5 text-slate-600'}">
+                                    <img src="${SILVER_MEDAL_URL}" onerror="this.onerror=null;this.src='${SILVER_MEDAL_FALLBACK_SVG}'" alt="Plata" class="w-4 h-4 object-contain ${stats.silver > 0 ? '' : 'grayscale opacity-40'}">
+                                    <span>${stats.silver}</span>
+                                </span>
+                                <span class="px-2 py-1 rounded-lg text-xs font-bold ${stats.gold > 0 ? 'bg-gold/25 text-gold-light border border-gold/50' : 'bg-white/5 text-slate-600'}">
+                                    🏆 ${stats.gold}
+                                </span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display text-lg font-extrabold text-white group-hover:text-gold-light transition-colors mb-1">${cat.name}</h3>
+                        <p class="text-xs text-slate-400 mb-4">20 preguntas progresivas • 20s c/u</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] font-semibold mb-1.5">
+                            <span class="text-slate-400">Mejor racha</span>
+                            <span class="text-gold">${stats.best} / 20</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden mb-3.5 border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-gold-dark to-gold-light rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                        </div>
+                        <div class="w-full py-2.5 rounded-xl bg-gold/10 border border-gold/30 group-hover:bg-gold group-hover:text-obsidian text-gold-light text-xs font-extrabold uppercase tracking-wider text-center transition-all">
+                            Entrar a la Arena <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * EFECTOS VISUALES: PARTÍCULAS AMBIENTALES Y CONFETI DE VICTORIA
+         */
+        function initAmbientParticles() {
+            const canvas = document.getElementById('bg-particles');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < 42; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.28,
+                    vy: -Math.random() * 0.42 - 0.1,
+                    alpha: Math.random() * 0.5 + 0.15
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    if (p.x < 0) p.x = canvas.width;
+                    if (p.x > canvas.width) p.x = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function launchConfetti(theme = 'gold') {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = theme === 'gold'
+                ? ['#F9E29C', '#D4AF37', '#AA7C11', '#FFFFFF', '#FDE047']
+                : ['#FFFFFF', '#F8FAFC', '#E2E8F0', '#CBD5E1', '#F1F5F9'];
+
+            const pieces = [];
+            for (let i = 0; i < 160; i++) {
+                pieces.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 260,
+                    y: canvas.height / 2 - 40,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.85) * 18,
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 14,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 140 + Math.random() * 60
+                });
+            }
+
+            function renderConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let active = 0;
+                pieces.forEach(p => {
+                    if (p.life <= 0) return;
+                    active++;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.35;
+                    p.vx *= 0.99;
+                    p.rot += p.vRot;
+                    p.life--;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = Math.min(1, p.life / 35);
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                if (active > 0) {
+                    requestAnimationFrame(renderConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            renderConfetti();
+        }
+
+        // Registro de Service Worker para instalación PWA desde el navegador
+        function registerPwaServiceWorker() {
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            initOfficialIcons();
+            updateTrophyUI();
+            renderCategories();
+            initAmbientParticles();
+            initFirebaseCloud();
+            registerPwaServiceWorker();
+        });
+    </script>
+</body>
+</html>
